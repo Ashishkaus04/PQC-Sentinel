@@ -40,7 +40,7 @@ from pathlib import Path
 from pqc_sentinel import migration_rules as R
 
 CLASSES = ["change_code", "upgrade_library", "blocked_protocol", "already_hybrid", "needs_review"]
-PROMPT_VERSION = "llm-v1"
+PROMPT_VERSION = "llm-v3"
 
 GEMINI_OPENAI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai"
 
@@ -49,12 +49,12 @@ GEMINI_OPENAI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai"
 class LLMConfig:
     provider: str = "openai"                    # "openai" (OpenAI-compatible) | "anthropic"
     base_url: str = GEMINI_OPENAI_BASE
-    model: str = "gemini-flash-latest"
+    model: str = "gemini-3.5-flash"
     api_key_env: str = "GEMINI_API_KEY"         # "" = no key (e.g. local Ollama)
     cache_dir: str = ".pqc-sentinel-llm-cache"  # "" = no cache
     min_interval: float = 0.0                   # seconds between requests (free tiers: ~6-7 s for 10 RPM)
     max_retries: int = 6
-    timeout: float = 180.0
+    timeout: float = 400.0
     max_findings_per_call: int = 12
     temperature: float = 0.0
     dry_run: bool = False                       # build prompts, don't call (for sizing / tests)
@@ -86,7 +86,7 @@ implementing a spec with several independent implementations (SSH, TLS, JOSE, KM
 a key format the project hands to third-party tools.
 4. Fixed from outside: the spec has no usable PQ option, or the algorithm is decided by a party that is not this \
 repo's maintainers, users or operators (an external IdP or cloud/SaaS API whose tokens or request signatures it \
-dictates, browsers/WebPKI clients that must accept certificates, hardware: chip ROM bootloaders, TPMs, HSMs, \
+dictates, browsers/WebPKI clients that must accept certificates, hardware tokens, TPMs, \
 FIDO authenticators; consensus rules; public Sigstore) -> blocked_protocol. This beats step 5.
 5. Inside a dependency: the repo hands the work to a library/tool that implements the protocol and that \
 dependency lacks PQ (JOSE libraries without ML-DSA when this repo picks the algorithm, SSH via paramiko/libssh, \
@@ -98,7 +98,9 @@ Tie-breakers: a load/verify that only serves one feature gets that feature's cla
 repo's own format is code work (change_code). For a LIBRARY, "who picks the algorithm" means which algorithms it \
 offers its callers. Outside party AND missing library -> blocked_protocol.
 Facts (late 2026): pyca/cryptography has ML-KEM and ML-DSA; PyJWT and Authlib have no ML-DSA; GnuPG has no PQ \
-signatures; OpenSSH has ssh-mldsa44-ed25519 and mlkem768x25519 kex; JWE key management has no PQ algorithm; \
+signatures; OpenSSH has ssh-mldsa44-ed25519 and mlkem768x25519 kex; JOSE JWS/JWK has ML-DSA registered (RFC 9964), \
+so a repo that IS a JOSE/JWT library without ML-DSA can add it itself (change_code) while JWE key management \
+(RSA-OAEP, ECDH-ES) has no PQ algorithm (blocked_protocol); \
 DKIM defines only rsa-sha256 and ed25519-sha256.
 
 Rules for your answer:

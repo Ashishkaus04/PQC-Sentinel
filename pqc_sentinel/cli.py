@@ -93,7 +93,7 @@ def _build_parser():
                    help="openai = any OpenAI-compatible endpoint (Gemini, Ollama, ...); default openai")
     g.add_argument("--llm-base-url", default=None,
                    help="default: Gemini's OpenAI-compatible endpoint (free tier); Ollama: http://localhost:11434/v1")
-    g.add_argument("--llm-model", default=None, help="default: gemini-flash-latest")
+    g.add_argument("--llm-model", default=None, help="default: gemini-3.5-flash")
     g.add_argument("--llm-api-key-env", default=None, metavar="VAR",
                    help="environment variable holding the API key (default GEMINI_API_KEY; '' for none)")
     g.add_argument("--llm-cache", default=".pqc-sentinel-llm-cache", metavar="DIR",
