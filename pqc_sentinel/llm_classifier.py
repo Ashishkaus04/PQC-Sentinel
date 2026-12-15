@@ -54,6 +54,7 @@ class LLMConfig:
     cache_dir: str = ".pqc-sentinel-llm-cache"  # "" = no cache
     min_interval: float = 0.0                   # seconds between requests (free tiers: ~6-7 s for 10 RPM)
     max_retries: int = 6
+    max_calls: int = 0                          # 0 = no cap; else stop calling after this many new calls
     timeout: float = 400.0
     max_findings_per_call: int = 12
     temperature: float = 0.0
@@ -312,6 +313,8 @@ def complete(cfg: LLMConfig, system: str, user: str) -> str:
     cfg.stats["prompt_chars"] += len(system) + len(user)
     if cfg.dry_run:
         return ""
+    if cfg.max_calls and cfg.stats["calls"] >= cfg.max_calls:
+        raise LLMError("call budget reached (max_calls)")
     delay = 5.0
     for attempt in range(cfg.max_retries + 1):
         wait = cfg.min_interval - (time.time() - _last_call[0])
@@ -326,13 +329,15 @@ def complete(cfg: LLMConfig, system: str, user: str) -> str:
                 cpath.write_text(json.dumps({"model": cfg.model, "text": text}))
             return text
         except urllib.error.HTTPError as e:
+            body = e.read().decode(errors="replace")[:600] if hasattr(e, "read") else ""
+            if e.code == 429 and "per day" in body.lower():  # daily quota: retrying won't help
+                raise LLMError(f"HTTP 429 daily quota: {body[:300]}") from e
             if e.code in (429, 500, 502, 503, 504) and attempt < cfg.max_retries:
                 ra = e.headers.get("retry-after") if e.headers else None
                 time.sleep(float(ra) if ra and ra.replace(".", "", 1).isdigit() else delay)
                 delay = min(delay * 2, 120)
                 continue
-            body = e.read().decode(errors="replace")[:300] if hasattr(e, "read") else ""
-            raise LLMError(f"HTTP {e.code}: {body}") from e
+            raise LLMError(f"HTTP {e.code}: {body[:300]}") from e
         except (urllib.error.URLError, TimeoutError) as e:
             if attempt < cfg.max_retries:
                 time.sleep(delay)
