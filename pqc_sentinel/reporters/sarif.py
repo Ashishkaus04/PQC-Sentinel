@@ -66,6 +66,8 @@ def render(report) -> dict:
             msg += f" Why unsure: {why}."
             if e.cls.best_guess:
                 msg += f" Best guess: {R.CLASS_LABELS[e.cls.best_guess]}."
+            if e.cls.question:
+                msg += f" Question for you: {e.cls.question}"
         region = {"startLine": max(f.line, 1), "startColumn": f.column + 1}
         if f.end_line and f.end_line > f.line:
             region["endLine"] = f.end_line

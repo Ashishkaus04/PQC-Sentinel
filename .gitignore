@@ -15,3 +15,4 @@ dist/
 
 # JSON Schemas used by tests/test_outputs.py to validate SARIF and CycloneDX output
 !tests/schemas/*.json
+.pqc-sentinel-llm-cache/

@@ -86,6 +86,22 @@ def _build_parser():
     s.add_argument("--baseline", metavar="FILE",
                    help="JSON report from an earlier run: findings already in it are marked and never "
                         "count for --fail-on, so CI only fails on new ones")
+    g = s.add_argument_group("LLM classifier (optional; sends code around each finding to the model you pick)")
+    g.add_argument("--classifier", choices=["rules", "llm"], default="rules",
+                   help="rules (default, offline) or llm: a model re-classifies each finding, citing evidence")
+    g.add_argument("--llm-provider", choices=["openai", "anthropic"], default="openai",
+                   help="openai = any OpenAI-compatible endpoint (Gemini, Ollama, ...); default openai")
+    g.add_argument("--llm-base-url", default=None,
+                   help="default: Gemini's OpenAI-compatible endpoint (free tier); Ollama: http://localhost:11434/v1")
+    g.add_argument("--llm-model", default=None, help="default: gemini-flash-latest")
+    g.add_argument("--llm-api-key-env", default=None, metavar="VAR",
+                   help="environment variable holding the API key (default GEMINI_API_KEY; '' for none)")
+    g.add_argument("--llm-cache", default=".pqc-sentinel-llm-cache", metavar="DIR",
+                   help="cache model answers here ('' to disable)")
+    g.add_argument("--llm-min-interval", type=float, default=0.0, metavar="SEC",
+                   help="seconds between model calls (free tiers: about 6-7)")
+    g.add_argument("--llm-dry-run", action="store_true",
+                   help="build the prompts and report their count and size, don't call the model")
     s.add_argument("--no-remediation", action="store_true", help="text: don't print what-to-do paragraphs")
     s.add_argument("--quiet", "-q", action="store_true", help="don't print the text report to stdout")
     return p
@@ -112,13 +128,37 @@ def main(argv=None) -> int:
         print(f"pqc-sentinel: baseline file not found: {args.baseline}", file=sys.stderr)
         return EXIT_ERROR
 
+    llm = None
+    if args.classifier == "llm" or args.llm_dry_run:
+        from pqc_sentinel.llm_classifier import LLMConfig
+        llm = LLMConfig(provider=args.llm_provider, cache_dir=args.llm_cache,
+                        min_interval=args.llm_min_interval, dry_run=args.llm_dry_run)
+        if args.llm_provider == "anthropic":
+            llm.base_url, llm.model, llm.api_key_env = "https://api.anthropic.com", "claude-sonnet-5-5", "ANTHROPIC_API_KEY"
+        if args.llm_base_url:
+            llm.base_url = args.llm_base_url
+        if args.llm_model:
+            llm.model = args.llm_model
+        if args.llm_api_key_env is not None:
+            llm.api_key_env = args.llm_api_key_env
+        if llm.api_key_env and not llm.dry_run and not os.environ.get(llm.api_key_env):
+            print(f"pqc-sentinel: --classifier llm needs the API key in ${llm.api_key_env}", file=sys.stderr)
+            return EXIT_ERROR
+
     try:
         report = build_report(args.paths, root=args.root, include_tests=not args.exclude_tests,
-                              min_confidence=args.min_confidence, baseline=args.baseline)
+                              min_confidence=args.min_confidence, baseline=args.baseline, llm=llm)
     except (json.JSONDecodeError, KeyError, AttributeError) as exc:
         print(f"pqc-sentinel: could not read baseline {args.baseline}: {exc}", file=sys.stderr)
         return EXIT_ERROR
 
+    if llm is not None:
+        st = llm.stats
+        print(f"pqc-sentinel: llm: {st.get('prompts', 0)} prompt(s), {st['calls']} call(s), {st['cached']} cached, "
+              f"{st['failed']} failed, ~{st['prompt_chars'] // 4} prompt tokens sent"
+              f"{' (dry run: nothing sent)' if llm.dry_run else ''}", file=sys.stderr)
+        for e in st.get("errors", [])[:3]:
+            print(f"pqc-sentinel: llm error: {e}", file=sys.stderr)
     for err in report.errors:
         print(f"pqc-sentinel: warning: could not parse {err['file']}: {err['error']}", file=sys.stderr)
 

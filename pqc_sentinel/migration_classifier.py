@@ -34,13 +34,16 @@ class Classification:
     protocol: str = ""          # attributed protocol family, if any
     protocol_evidence: list = field(default_factory=list)
     best_guess: str = ""        # for needs_review: the class the next rule would give
+    question: str = ""          # for needs_review: the one fact a person must supply
+    evidence: list = field(default_factory=list)   # LLM mode: cited evidence [{"source", "quote"}]
 
     def to_dict(self):
         return {"migration_class": self.migration_class, "migration_rule": self.rule,
                 "remediation": self.fix, "remediation_ready": self.ready,
                 "classification_confidence": self.confidence, "contexts": self.contexts,
                 "sources": self.sources, "protocol": self.protocol,
-                "protocol_evidence": self.protocol_evidence, "best_guess": self.best_guess}
+                "protocol_evidence": self.protocol_evidence, "best_guess": self.best_guess,
+                "question": self.question, "evidence": self.evidence}
 
 
 def _canon_lib(lib: str) -> str:
@@ -340,7 +343,9 @@ def classify(finding, ctx: ProjectContext) -> Classification:
     return Classification(hit["class"], hit["id"], hit["fix"].format(**fills), hit["ready"], hit["confidence"],
                           contexts, list(dict.fromkeys(sources)), protocol=a.family or "",
                           protocol_evidence=a.evidence + (["also " + a.conflict] if a.conflict else []),
-                          best_guess=guess["class"] if guess else "")
+                          best_guess=guess["class"] if guess else "",
+                          question=(R.QUESTIONS.get(hit["id"], R.QUESTIONS["default"]).format(**fills)
+                                    if hit["class"] == "needs_review" else ""))
 
 
 def classify_findings(findings, files=()):

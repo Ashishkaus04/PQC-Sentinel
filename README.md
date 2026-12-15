@@ -202,6 +202,30 @@ wrong-answer rate went down.
 So treat the inventory as a good starting point that misses things in unfamiliar libraries,
 and treat the migration class as a suggestion to check, not a verdict.
 
+## Optional: LLM classifier (experimental)
+
+`--classifier llm` asks a language model to re-classify each finding. It sends the model the code
+around the finding, the module's imports, where the function is called, the project's description,
+the start of its README and matching lines from its docs. The model has to quote that text as
+evidence. A class whose quotes can't be found in what was sent, or that the model marks low
+confidence, becomes `needs_review` with the model's guess and a question for you. If a call fails,
+the rule classifier's answer is kept.
+
+```bash
+export GEMINI_API_KEY=...            # free key from Google AI Studio
+pqc-sentinel scan . --classifier llm --llm-min-interval 7
+pqc-sentinel scan . --llm-dry-run    # count prompts and tokens, send nothing
+# any OpenAI-compatible server, e.g. a local Ollama:
+pqc-sentinel scan . --classifier llm --llm-base-url http://localhost:11434/v1 --llm-model qwen3 --llm-api-key-env ""
+```
+
+**This sends your source code to the model provider.** It is off by default and the rule
+classifier never sends anything. Answers are cached in `.pqc-sentinel-llm-cache/`. Whether it beats
+the rules has not been measured yet; the comparison on the locked test set will be reported here.
+
+The rule classifier now also prints a question for each `needs_review` finding (text, Markdown and
+SARIF), saying what a person has to answer to settle it.
+
 ## Known limits
 
 The full list is in [`docs/LIMITATIONS.md`](https://github.com/Ashishkaus04/PQC-Sentinel/blob/main/docs/LIMITATIONS.md). The main ones:
