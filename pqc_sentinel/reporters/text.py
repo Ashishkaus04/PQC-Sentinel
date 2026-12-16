@@ -88,6 +88,11 @@ def render(report, show_remediation=True, show_hybrid_details=False) -> str:
                     w(_wrap("why unsure: " + why, "      "))
                     if e.cls.best_guess:
                         w(f"      best guess: {R.CLASS_LABELS[e.cls.best_guess]}")
+                    if e.cls.question:
+                        w(_wrap("question for you: " + e.cls.question, "      "))
+                if e.cls.evidence:
+                    for ev in e.cls.evidence[:3]:
+                        w(_wrap(f"evidence ({ev.get('source', '?')}): \"{ev.get('quote', '')}\"", "      "))
 
     if report.errors:
         w("")

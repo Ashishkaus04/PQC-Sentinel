@@ -136,11 +136,16 @@ def load_baseline(path: str) -> set:
     return {f["fingerprint"] for f in data.get("findings", []) if f.get("fingerprint")}
 
 
-def build_report(paths, root=None, include_tests=True, min_confidence="low", baseline=None) -> Report:
+def build_report(paths, root=None, include_tests=True, min_confidence="low", baseline=None,
+                 llm=None) -> Report:
+    """`llm`: an llm_classifier.LLMConfig to re-classify findings with a model (optional, off by default)."""
     root = os.path.abspath(root or os.getcwd())
     result = scan_project(paths, include_tests=include_tests)
     kept = [f for f in result.findings if CONF_RANK[f.confidence] >= CONF_RANK[min_confidence]]
     pairs = classify_findings(kept, files=result.files)
+    if llm is not None:
+        from pqc_sentinel.llm_classifier import llm_classify
+        pairs = llm_classify(pairs, result.files, llm)
     entries = [Entry(f, c, _rel(f.file, root)) for f, c in pairs]
     _fingerprints(entries)
     if baseline:

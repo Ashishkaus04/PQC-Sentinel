@@ -59,7 +59,8 @@ def render(report, max_rows=MAX_ROWS_PER_CLASS) -> str:
             if e.cls.rule in seen:
                 continue
             seen.add(e.cls.rule)
-            w(f"- **{e.cls.rule}**: {_cell(e.cls.fix)}")
+            q = f" **Question for you:** {_cell(e.cls.question)}" if e.cls.question else ""
+            w(f"- **{e.cls.rule}**: {_cell(e.cls.fix)}{q}")
         w("")
         w("</details>")
     return "\n".join(out) + "\n"
