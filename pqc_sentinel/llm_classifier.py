@@ -40,7 +40,7 @@ from pathlib import Path
 from pqc_sentinel import migration_rules as R
 
 CLASSES = ["change_code", "upgrade_library", "blocked_protocol", "already_hybrid", "needs_review"]
-PROMPT_VERSION = "llm-v3"
+PROMPT_VERSION = "llm-v4"
 
 GEMINI_OPENAI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai"
 
@@ -95,11 +95,13 @@ OpenPGP via gpg/gpgv/python-gnupg, TLS keys installed through pyOpenSSL/Twisted)
 6. Otherwise -> change_code (the repo calls primitives and picks the type itself, or implements a spec that already \
 has a PQ option and hasn't added it).
 
-Tie-breakers: a load/verify that only serves one feature gets that feature's class. Switching primitives inside the \
+Tie-breakers: a repo that IS an implementation of a spec that already has a PQ option (JOSE, OpenPGP, \
+SSH, TLS 1.3) and lacks it -> change_code, not blocked_protocol. Check the 'PQ already in this repo' section for \
+step 2. A load/verify that only serves one feature gets that feature's class. Switching primitives inside the \
 repo's own format is code work (change_code). For a LIBRARY, "who picks the algorithm" means which algorithms it \
 offers its callers. Outside party AND missing library -> blocked_protocol.
 Facts (late 2026): pyca/cryptography has ML-KEM and ML-DSA; PyJWT and Authlib have no ML-DSA; GnuPG has no PQ \
-signatures; OpenSSH has ssh-mldsa44-ed25519 and mlkem768x25519 kex; JOSE JWS/JWK has ML-DSA registered (RFC 9964), \
+signatures (the PQC OpenPGP draft with ML-KEM/ML-DSA is approved; PGP implementations can add it); OpenSSH has ssh-mldsa44-ed25519 and mlkem768x25519 kex; JOSE JWS/JWK has ML-DSA registered (RFC 9964), \
 so a repo that IS a JOSE/JWT library without ML-DSA can add it itself (change_code) while JWE key management \
 (RSA-OAEP, ECDH-ES) has no PQ algorithm (blocked_protocol); \
 DKIM defines only rsa-sha256 and ed25519-sha256.
@@ -212,6 +214,25 @@ def _callers(root: Path, names, files, limit=6) -> list:
     return out
 
 
+_PQ_RX = re.compile(r"ml[-_]?dsa|ml[-_]?kem|mlkem|mldsa|dilithium|kyber|slh[-_]?dsa|sphincs|falcon|x25519mlkem", re.I)
+
+
+def _pq_hits(root: Path, files, limit=8) -> list:
+    """Lines in the repo's own code that mention a PQ algorithm (for guide step 2: PQ already offered)."""
+    out = []
+    for f in files:
+        for i, line in enumerate(_read(f).splitlines(), 1):
+            if _PQ_RX.search(line):
+                try:
+                    rel = Path(f).resolve().relative_to(root.resolve()).as_posix()
+                except ValueError:
+                    rel = str(f)
+                out.append(f"{rel}:{i}: {line.strip()[:200]}")
+                if len(out) >= limit:
+                    return out
+    return out
+
+
 def build_context(group, root: str, project_files) -> tuple[str, dict]:
     """Context text for one file's findings, and {finding_id: finding}. group = [(fid, finding, rule_cls)]."""
     rootp = Path(root)
@@ -252,6 +273,9 @@ def build_context(group, root: str, project_files) -> tuple[str, dict]:
     callers = _callers(rootp, funcs, project_files)
     if callers:
         parts.append("## Where these functions are called (project-wide grep)\n" + "\n".join(callers))
+    pq = _pq_hits(rootp, project_files)
+    parts.append("## PQ already in this repo (grep for ML-KEM/ML-DSA/Kyber/Dilithium/SLH-DSA in its code)\n"
+                 + ("\n".join(pq) if pq else "(no matches)"))
     terms = [Path(path).stem, *funcs] + [t for _, f, _ in group for t in (f.library or "").replace("/", " ").split()]
     terms += ["signature", "verify", "protocol", "spec", "RFC", "certificate"] if not funcs else []
     docs = _doc_hits(rootp, terms)
