@@ -66,6 +66,11 @@ def render(report) -> dict:
             msg += f" Why unsure: {why}."
             if e.cls.best_guess:
                 msg += f" Best guess: {R.CLASS_LABELS[e.cls.best_guess]}."
+            if e.cls.question:
+                msg += f" Question for you: {e.cls.question}"
+        if e.cls.classified_by == "rules-fallback":
+            msg = (f"[Rule fallback: {e.cls.fallback_reason or 'the LLM gave no answer'}; this is the rule "
+                   f"classifier's answer.] " + msg)
         region = {"startLine": max(f.line, 1), "startColumn": f.column + 1}
         if f.end_line and f.end_line > f.line:
             region["endLine"] = f.end_line
@@ -83,7 +88,7 @@ def render(report) -> dict:
                 "algorithm": f.algorithm.value, "operation": f.operation, "severity": f.severity,
                 "detection_confidence": f.confidence, "classification_confidence": e.cls.confidence,
                 "library": f.library, "function": f.function, "migration_class": e.migration_class,
-                "protocol": e.cls.protocol,
+                "protocol": e.cls.protocol, "classified_by": e.cls.classified_by,
             },
         }
         if report.baseline_file:

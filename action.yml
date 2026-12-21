@@ -36,6 +36,23 @@ inputs:
   output-dir:
     description: Where to write pqc-sentinel.sarif, pqc-sentinel.cdx.json (CBOM), pqc-sentinel.json and pqc-sentinel.md.
     default: "pqc-sentinel-results"
+  classifier:
+    description: >-
+      rules (default: offline, sends nothing) or llm (experimental: a model re-classifies each finding).
+      llm SENDS CODE SNIPPETS around each finding, plus README and docs lines, to the model provider
+      (Google's Gemini API by default). Needs gemini-api-key.
+    default: "rules"
+  gemini-api-key:
+    description: >-
+      Gemini API key for classifier llm. Pass it from a secret, e.g. secrets.GEMINI_API_KEY; never write it in the
+      workflow file. Free-tier keys allow only about 20 requests a day, so a large repo needs a paid key.
+    default: ""
+  llm-model:
+    description: Model for classifier llm. Empty = the package default (gemini-3.5-flash).
+    default: ""
+  llm-min-interval:
+    description: Seconds between model calls for classifier llm (free tier is about 7).
+    default: "7"
   python-version:
     description: Python used to run the scanner. Its parser decides which syntax can be read, so use the newest your code needs. Empty = use the runner's python3.
     default: "3.13"
@@ -89,6 +106,10 @@ runs:
         IN_FAIL_MIN_SEVERITY: ${{ inputs.fail-min-severity }}
         IN_BASELINE: ${{ inputs.baseline }}
         IN_OUTPUT_DIR: ${{ inputs.output-dir }}
+        IN_CLASSIFIER: ${{ inputs.classifier }}
+        IN_LLM_MODEL: ${{ inputs.llm-model }}
+        IN_LLM_MIN_INTERVAL: ${{ inputs.llm-min-interval }}
+        GEMINI_API_KEY: ${{ inputs.gemini-api-key }}
       run: |
         set +e
         out="$IN_OUTPUT_DIR"
@@ -101,6 +122,23 @@ runs:
               --cbom "$out/pqc-sentinel.cdx.json" --markdown "$out/pqc-sentinel.md")
         [ "$IN_EXCLUDE_TESTS" = "true" ] && args+=(--exclude-tests)
         [ -n "$IN_BASELINE" ] && args+=(--baseline "$IN_BASELINE")
+        case "$IN_CLASSIFIER" in
+          rules|"") ;;
+          llm)
+            if [ -z "$GEMINI_API_KEY" ]; then
+              # e.g. pull requests from forks, which get no secrets: run the rules instead of failing the job
+              echo "::warning title=PQC Sentinel::classifier llm needs gemini-api-key (empty here, e.g. a fork PR); using the rule classifier"
+            else
+            echo "::notice title=PQC Sentinel::classifier llm sends code snippets, README and docs lines to the Gemini API"
+            args+=(--classifier llm --llm-min-interval "$IN_LLM_MIN_INTERVAL" --llm-cache "$RUNNER_TEMP/pqc-sentinel-llm-cache")
+            [ -n "$IN_LLM_MODEL" ] && args+=(--llm-model "$IN_LLM_MODEL")
+            fi
+            ;;
+          *)
+            echo "::error title=PQC Sentinel::classifier must be rules or llm, got '$IN_CLASSIFIER'"
+            exit 2
+            ;;
+        esac
         "$RUNNER_TEMP/pqc-sentinel-venv/bin/pqc-sentinel" "${args[@]}"
         code=$?
         echo "exit-code=$code" >> "$GITHUB_OUTPUT"

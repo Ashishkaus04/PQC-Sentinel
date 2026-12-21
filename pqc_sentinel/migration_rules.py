@@ -578,6 +578,26 @@ RULES = [
             "ML-DSA/ML-KEM via cryptography>=48."},
 ]
 
+# One question per needs_review rule: the single fact a person has to supply so the finding can be
+# classified. Shown with the finding (text, markdown, SARIF, JSON "question").
+QUESTIONS = {
+    "spec-conflict": "This code cites both {family} and {conflict}. Which of the two does this call actually "
+                     "implement?",
+    "spec-unknown": "Which specification defines this format ({interop}), and does it define a post-quantum "
+                    "algorithm yet?",
+    "spec-depends": "Who checks these certificates or signatures: only systems you run (a private PKI), or "
+                    "outside clients such as browsers or a public CA?",
+    "interop-unknown": "Does an independent implementation have to read what this code produces ({interop})? "
+                       "If so, which spec does it follow?",
+    "no-protocol-evidence-closed-loop": "Is your own software the only thing that creates and checks these "
+                                        "signatures or ciphertexts, or does another implementation, a device or "
+                                        "a spec also have to accept them?",
+    "no-protocol-evidence": "Do you control every program that checks or produces these keys and signatures, "
+                            "or does an outside party (a service, a device, a peer, a spec) decide the algorithm?",
+    "default": "Which library or protocol does this call belong to, and who chooses its algorithm?",
+}
+
+
 CLASS_LABELS = {
     "change_code": "change your code",
     "upgrade_library": "upgrade a library",

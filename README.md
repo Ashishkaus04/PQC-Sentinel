@@ -202,6 +202,72 @@ wrong-answer rate went down.
 So treat the inventory as a good starting point that misses things in unfamiliar libraries,
 and treat the migration class as a suggestion to check, not a verdict.
 
+## Optional: LLM classifier (experimental)
+
+`--classifier llm` asks a language model to re-classify each finding. It sends the model the code
+around the finding, the module's imports, where the function is called, the project's description,
+the start of its README and matching lines from its docs. The model has to quote that text as
+evidence. A class whose quotes can't be found in what was sent, or that the model marks low
+confidence, becomes `needs_review` with the model's guess and a question for you. If a call fails,
+the rule classifier's answer is kept.
+
+```bash
+export GEMINI_API_KEY=...            # free key from Google AI Studio
+pqc-sentinel scan . --classifier llm --llm-min-interval 7
+pqc-sentinel scan . --llm-dry-run    # count prompts and tokens, send nothing
+# any OpenAI-compatible server, e.g. a local Ollama:
+pqc-sentinel scan . --classifier llm --llm-base-url http://localhost:11434/v1 --llm-model qwen3 --llm-api-key-env ""
+```
+
+**Privacy: with `--classifier llm`, parts of your code are sent to Google.** With the default backend
+(Google's Gemini API), every file with a finding sends Google the code around the finding, the module's imports,
+the lines that call the function, the project's description, the first part of the README and matching doc lines.
+On the free tier, Google's Gemini API terms say Google uses what you send to improve its products, and human
+reviewers may read it. Google's advice is not to send confidential information, so don't use the free tier on code
+you can't share. To keep code on your machine, point `--llm-base-url` at a local
+model (Ollama example above).
+
+The rule classifier stays the default. It runs offline and sends nothing. The LLM is opt-in and experimental. Answers are
+cached in `.pqc-sentinel-llm-cache/`. If a model call fails or gives no answer for a finding, that finding keeps
+the rule classifier's answer. Every output then marks it: `RULE FALLBACK` in text, *rule fallback* in Markdown,
+a `[Rule fallback: ...]` prefix and `classified_by` in SARIF, `classified_by: rules-fallback` in JSON, and
+`summary.llm_fallbacks_to_rules` counts them.
+
+In the GitHub Action, store the key as a repository secret and pass it in:
+
+```yaml
+- uses: Ashishkaus04/PQC-Sentinel@v0
+  with:
+    classifier: llm
+    gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
+```
+
+Pull requests from forks get no secrets. There the Action warns and runs the rule classifier instead.
+
+**How it compares (one run on the locked test set, Dec 2026, gemini-3.5-flash, prompt llm-v4).** The scores below
+are for findings the detector found that have a core label:
+
+| | Right | Needs review | Wrong |
+|---|---|---|---|
+| Rules, main split (149 findings, 18 repos) | 29.5% | 30.2% | 40.3% |
+| LLM, main split | **85.2%** | 2.7% | **12.1%** |
+| Rules, held-out repos (38 findings, 9 repos) | 26.3% | 65.8% | 7.9% |
+| LLM, held-out repos | **92.1%** | 5.3% | 2.6% |
+
+The LLM gets right the cases the rules can't see, where the algorithm is decided outside the code (a chip's
+ROM, a spec body, an identity provider). Caveats, so the number isn't oversold:
+- The labels are our own. They were written by an AI session reading code and docs, which is close to what the LLM
+  does, and an outside labeler hasn't checked them yet.
+- The prompt was written by someone who had seen the rule classifier's errors on this set. The most specific wording
+  was taken out before the run, but some leakage can't be ruled out.
+- The LLM almost never says "needs review", so when it's wrong it's confidently wrong, often for a whole repo.
+- On Gemini's free tier (20 requests a day) a mid-sized repo takes days. A paid key takes minutes.
+
+Full numbers: `ground-truth/v13-locked/RESULTS.md` (Run 2), kept outside this repository.
+
+The rule classifier now also prints a question for each `needs_review` finding (text, Markdown and
+SARIF), saying what a person has to answer to settle it.
+
 ## Known limits
 
 The full list is in [`docs/LIMITATIONS.md`](https://github.com/Ashishkaus04/PQC-Sentinel/blob/main/docs/LIMITATIONS.md). The main ones:

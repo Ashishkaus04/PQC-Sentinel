@@ -37,6 +37,11 @@ def render(report, max_rows=MAX_ROWS_PER_CLASS) -> str:
     w("")
     algs = Counter(e.finding.algorithm.value for e in report.entries).most_common()
     w("Algorithms: " + ", ".join(f"{a} {n}" for a, n in algs))
+    fb = report.fallback_entries()
+    if report.classifier == "llm":
+        w("")
+        w("Classifier: LLM" + (f". **Warning: {len(fb)} finding(s) kept the rule classifier's answer because the "
+                               f"LLM call failed or gave no answer** (marked *rule fallback*)." if fb else "."))
     for cls in CLASS_ORDER:
         rows = [e for e in report.entries if e.migration_class == cls]
         if not rows or cls == "already_hybrid":
@@ -50,7 +55,8 @@ def render(report, max_rows=MAX_ROWS_PER_CLASS) -> str:
             f = e.finding
             new = " (new)" if report.baseline_file and not e.in_baseline else ""
             w(f"| `{_cell(e.path)}:{f.line}`{new} | {f.algorithm.value} | {f.operation} | {f.severity} | "
-              f"{e.cls.rule} | `{_cell(f.qualified_call)}` |")
+              f"{e.cls.rule}{' (*rule fallback*)' if e.cls.classified_by == 'rules-fallback' else ''} | "
+              f"`{_cell(f.qualified_call)}` |")
         if len(rows) > max_rows:
             w(f"| ... {len(rows) - max_rows} more in the full report | | | | | |")
         w("")
@@ -59,7 +65,8 @@ def render(report, max_rows=MAX_ROWS_PER_CLASS) -> str:
             if e.cls.rule in seen:
                 continue
             seen.add(e.cls.rule)
-            w(f"- **{e.cls.rule}**: {_cell(e.cls.fix)}")
+            q = f" **Question for you:** {_cell(e.cls.question)}" if e.cls.question else ""
+            w(f"- **{e.cls.rule}**: {_cell(e.cls.fix)}{q}")
         w("")
         w("</details>")
     return "\n".join(out) + "\n"

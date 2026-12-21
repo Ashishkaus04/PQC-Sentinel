@@ -33,6 +33,10 @@ jobs:
           #   fail-min-severity: "7"
           #   baseline: .pqc-sentinel-baseline.json   # commit a JSON report from a clean run
           fail-on: none
+          # Experimental LLM classifier (sends code snippets, README and docs lines to Google's Gemini API).
+          # Store your key as a repository secret; fork PRs get no secrets and fall back to the rules:
+          #   classifier: llm
+          #   gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Keep the CBOM and reports
         if: always()
