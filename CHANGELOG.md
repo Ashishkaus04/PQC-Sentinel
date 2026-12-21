@@ -16,7 +16,12 @@ CLI, the JSON report or the migration classes.
   answer into `needs_review`; failures keep the rule answer. Works with any OpenAI-compatible
   endpoint (default: Gemini's free tier, key in `GEMINI_API_KEY`) or the Anthropic API. Off by
   default; it sends source code to the provider. `--llm-dry-run` sizes a run without sending
-  anything. Accuracy versus the rules is not measured yet.
+  anything. Default model `gemini-3.5-flash`. Findings that keep the rule answer because the model
+  call failed are marked `classified_by: rules-fallback` in every output.
+  One run on the locked test set (self-labeled; prompt written after seeing the rules' errors there):
+  85.2% right / 2.7% needs review / 12.1% wrong, against the rules' 29.5% / 30.2% / 40.3%.
+- GitHub Action inputs `classifier`, `gemini-api-key`, `llm-model`, `llm-min-interval`. Without a
+  key (fork PRs), the Action warns and uses the rules.
 
 ## [0.1.3] - 2026-12-09
 
