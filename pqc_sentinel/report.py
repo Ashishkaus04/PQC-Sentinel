@@ -75,6 +75,11 @@ class Report:
     hidden_below_confidence: int = 0
     min_confidence: str = "low"
     baseline_file: str = ""
+    classifier: str = "rules"     # rules | llm
+
+    def fallback_entries(self):
+        """LLM mode only: findings that kept the rule classifier's answer because the model gave none."""
+        return [e for e in self.entries if e.cls.classified_by == "rules-fallback"]
 
     def counts_by_class(self, entries=None) -> Counter:
         return Counter(e.migration_class for e in (self.entries if entries is None else entries))
@@ -98,6 +103,8 @@ class Report:
                 "new_vs_baseline": len(self.new_entries()) if self.baseline_file else None,
                 "hidden_below_min_confidence": self.hidden_below_confidence,
                 "min_confidence": self.min_confidence,
+                "classifier": self.classifier,
+                "llm_fallbacks_to_rules": len(self.fallback_entries()) if self.classifier == "llm" else None,
             },
             "findings": [e.to_dict() for e in self.entries],
             "errors": [dict(err, file=_rel(err.get("file", ""), self.root)) for err in self.errors],
@@ -157,4 +164,5 @@ def build_report(paths, root=None, include_tests=True, min_confidence="low", bas
     return Report(root=root, paths=[str(p) for p in paths], entries=entries,
                   files_scanned=result.files_scanned, errors=result.errors,
                   hidden_below_confidence=len(result.findings) - len(kept),
-                  min_confidence=min_confidence, baseline_file=baseline or "")
+                  min_confidence=min_confidence, baseline_file=baseline or "",
+                  classifier="llm" if llm is not None and not getattr(llm, "dry_run", False) else "rules")

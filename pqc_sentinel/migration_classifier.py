@@ -36,6 +36,8 @@ class Classification:
     best_guess: str = ""        # for needs_review: the class the next rule would give
     question: str = ""          # for needs_review: the one fact a person must supply
     evidence: list = field(default_factory=list)   # LLM mode: cited evidence [{"source", "quote"}]
+    classified_by: str = "rules"  # rules | llm | rules-fallback (LLM mode, but the model gave no usable answer)
+    fallback_reason: str = ""     # for rules-fallback: why the LLM answer is missing
 
     def to_dict(self):
         return {"migration_class": self.migration_class, "migration_rule": self.rule,
@@ -43,7 +45,8 @@ class Classification:
                 "classification_confidence": self.confidence, "contexts": self.contexts,
                 "sources": self.sources, "protocol": self.protocol,
                 "protocol_evidence": self.protocol_evidence, "best_guess": self.best_guess,
-                "question": self.question, "evidence": self.evidence}
+                "question": self.question, "evidence": self.evidence,
+                "classified_by": self.classified_by, "fallback_reason": self.fallback_reason}
 
 
 def _canon_lib(lib: str) -> str:

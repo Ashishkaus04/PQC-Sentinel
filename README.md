@@ -219,8 +219,30 @@ pqc-sentinel scan . --llm-dry-run    # count prompts and tokens, send nothing
 pqc-sentinel scan . --classifier llm --llm-base-url http://localhost:11434/v1 --llm-model qwen3 --llm-api-key-env ""
 ```
 
-**This sends your source code to the model provider.** It is off by default and the rule
-classifier never sends anything. Answers are cached in `.pqc-sentinel-llm-cache/`.
+**Privacy: with `--classifier llm`, parts of your code are sent to Google.** With the default backend
+(Google's Gemini API), every file with a finding sends Google the code around the finding, the module's imports,
+the lines that call the function, the project's description, the first part of the README and matching doc lines.
+On the free tier, Google's Gemini API terms say Google uses what you send to improve its products, and human
+reviewers may read it. Google's advice is not to send confidential information, so don't use the free tier on code
+you can't share. To keep code on your machine, point `--llm-base-url` at a local
+model (Ollama example above).
+
+The rule classifier stays the default. It runs offline and sends nothing. The LLM is opt-in and experimental. Answers are
+cached in `.pqc-sentinel-llm-cache/`. If a model call fails or gives no answer for a finding, that finding keeps
+the rule classifier's answer. Every output then marks it: `RULE FALLBACK` in text, *rule fallback* in Markdown,
+a `[Rule fallback: ...]` prefix and `classified_by` in SARIF, `classified_by: rules-fallback` in JSON, and
+`summary.llm_fallbacks_to_rules` counts them.
+
+In the GitHub Action, store the key as a repository secret and pass it in:
+
+```yaml
+- uses: Ashishkaus04/PQC-Sentinel@v0
+  with:
+    classifier: llm
+    gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
+```
+
+Pull requests from forks get no secrets. There the Action warns and runs the rule classifier instead.
 
 **How it compares (one run on the locked test set, Dec 2026, gemini-3.5-flash, prompt llm-v4).** The scores below
 are for findings the detector found that have a core label:

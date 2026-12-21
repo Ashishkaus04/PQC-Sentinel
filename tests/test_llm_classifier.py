@@ -146,3 +146,33 @@ def test_rule_needs_review_has_question():
     from pqc_sentinel import migration_rules as R
     assert R.QUESTIONS["default"]
     assert all(q.strip().endswith("?") for q in R.QUESTIONS.values())
+
+
+def test_fallbacks_are_marked_in_every_output(tmp_path):
+    from pqc_sentinel.reporters import markdown as md_out, sarif as sarif_out, text as text_out, cbom as cbom_out
+    root = _project(tmp_path)
+
+    def broken(system, user):
+        return "sorry, no json here"
+    rep = build_report([str(root)], root=str(root), llm=_cfg(broken, max_retries=0))
+    assert rep.classifier == "llm" and rep.entries
+    assert all(e.cls.classified_by == "rules-fallback" and e.cls.fallback_reason for e in rep.entries)
+    d = rep.to_dict()
+    assert d["summary"]["classifier"] == "llm"
+    assert d["summary"]["llm_fallbacks_to_rules"] == len(rep.entries)
+    assert all(f["classified_by"] == "rules-fallback" for f in d["findings"])
+    assert "RULE FALLBACK" in text_out.render(rep)
+    assert "rule fallback" in md_out.render(rep)
+    sarif = sarif_out.render(rep)
+    res = sarif["runs"][0]["results"]
+    assert all(r["message"]["text"].startswith("[Rule fallback") for r in res)
+    assert all(r["properties"]["classified_by"] == "rules-fallback" for r in res)
+    assert "classified_by=rules-fallback" in json.dumps(cbom_out.render(rep))
+
+
+def test_rules_mode_is_default_and_says_so(tmp_path):
+    root = _project(tmp_path)
+    rep = build_report([str(root)], root=str(root))
+    d = rep.to_dict()
+    assert d["summary"]["classifier"] == "rules" and d["summary"]["llm_fallbacks_to_rules"] is None
+    assert all(f["classified_by"] == "rules" for f in d["findings"])

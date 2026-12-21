@@ -13,7 +13,8 @@ Safety rails, so the model can't just make things up:
   * every committed answer must quote at least one piece of evidence that appears verbatim in the context we sent;
     if none does, the answer becomes needs_review (best_guess keeps the model's class);
   * `confidence: low` answers also become needs_review;
-  * on any API/parse failure the rule classification is kept unchanged (rule name gets "+llm-failed").
+  * on any API/parse failure the rule classification is kept unchanged (rule name gets "+llm-failed",
+    classified_by "rules-fallback", and every report format says so).
 
 Backends (stdlib only, no new dependencies):
   * "openai": any OpenAI-compatible /chat/completions endpoint. Defaults point at Google's free Gemini API
@@ -402,7 +403,8 @@ def verified_evidence(answer: dict, context: str) -> list:
 def to_classification(answer: dict | None, context: str, rule_cls):
     """Turn one model answer into a Classification, applying the safety rails."""
     if not answer:
-        return replace(rule_cls, rule=rule_cls.rule + "+llm-missing")
+        return replace(rule_cls, rule=rule_cls.rule + "+llm-missing", classified_by="rules-fallback",
+                       fallback_reason="the model's reply had no answer for this finding")
     cls = answer.get("class") if answer.get("class") in CLASSES else "needs_review"
     ev = verified_evidence(answer, context)
     conf = answer.get("confidence") if answer.get("confidence") in ("high", "medium", "low") else "low"
@@ -431,7 +433,7 @@ def to_classification(answer: dict | None, context: str, rule_cls):
     return replace(rule_cls, migration_class=cls, rule=rule, fix=fix,
                    ready=cls in ("change_code", "upgrade_library") and rule_cls.ready,
                    confidence=conf, best_guess=guess if cls == "needs_review" else "",
-                   question=question if cls == "needs_review" else "", evidence=ev)
+                   question=question if cls == "needs_review" else "", evidence=ev, classified_by="llm")
 
 
 # ---------------------------------------------------------------- driver
@@ -462,7 +464,8 @@ def llm_classify(pairs, files, cfg: LLMConfig, root: str | None = None):
                     cfg.stats["failed"] += 1
                     cfg.stats.setdefault("errors", []).append(str(e)[:200])
                     for fid, f, c, idx in chunk:
-                        out[idx] = (f, replace(c, rule=c.rule + "+llm-failed"))
+                        out[idx] = (f, replace(c, rule=c.rule + "+llm-failed", classified_by="rules-fallback",
+                                               fallback_reason=f"LLM call failed: {str(e)[:120]}"))
                     continue
                 for fid, f, c, idx in chunk:
                     out[idx] = (f, to_classification(answers.get(fid), context, c))

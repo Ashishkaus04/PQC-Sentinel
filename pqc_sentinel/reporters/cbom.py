@@ -120,6 +120,7 @@ def render(report, project_name=None) -> dict:
                 "additionalContext": (f"operation={f.operation}; severity={f.severity}; "
                                       f"detection_confidence={f.confidence}; "
                                       f"migration_class={e.migration_class}; rule={e.cls.rule}; "
+                                      f"classified_by={e.cls.classified_by}; "
                                       f"fingerprint={e.fingerprint}"),
             })
         classes = Counter(e.migration_class for e in es)

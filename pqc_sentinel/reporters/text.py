@@ -48,6 +48,11 @@ def render(report, show_remediation=True, show_hybrid_details=False) -> str:
     algs = Counter(e.finding.algorithm.value for e in entries).most_common()
     w("  By algorithm: " + ", ".join(f"{a} {n}" for a, n in algs))
     w("  (ANY = a classical public-key algorithm the code only decides at runtime)")
+    w(f"  Classifier: {report.classifier}")
+    fb = report.fallback_entries()
+    if report.classifier == "llm" and fb:
+        w(f"  WARNING: {len(fb)} finding(s) kept the rule classifier's answer because the LLM call failed or "
+          f"gave no answer (marked 'RULE FALLBACK' below)")
 
     for cls in CLASS_ORDER:
         rows = [e for e in entries if e.migration_class == cls]
@@ -90,6 +95,9 @@ def render(report, show_remediation=True, show_hybrid_details=False) -> str:
                         w(f"      best guess: {R.CLASS_LABELS[e.cls.best_guess]}")
                     if e.cls.question:
                         w(_wrap("question for you: " + e.cls.question, "      "))
+                if e.cls.classified_by == "rules-fallback":
+                    w(_wrap("RULE FALLBACK: " + (e.cls.fallback_reason or "the LLM gave no answer")
+                            + "; this is the rule classifier's answer", "      "))
                 if e.cls.evidence:
                     for ev in e.cls.evidence[:3]:
                         w(_wrap(f"evidence ({ev.get('source', '?')}): \"{ev.get('quote', '')}\"", "      "))

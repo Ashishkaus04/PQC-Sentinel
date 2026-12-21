@@ -88,7 +88,7 @@ def _build_parser():
                         "count for --fail-on, so CI only fails on new ones")
     g = s.add_argument_group("LLM classifier (optional; sends code around each finding to the model you pick)")
     g.add_argument("--classifier", choices=["rules", "llm"], default="rules",
-                   help="rules (default, offline) or llm: a model re-classifies each finding, citing evidence")
+                   help="rules (default, offline, sends nothing) or llm (experimental): a model re-classifies each finding, citing evidence; sends code snippets, README and docs lines to the model provider")
     g.add_argument("--llm-provider", choices=["openai", "anthropic"], default="openai",
                    help="openai = any OpenAI-compatible endpoint (Gemini, Ollama, ...); default openai")
     g.add_argument("--llm-base-url", default=None,
@@ -159,6 +159,10 @@ def main(argv=None) -> int:
               f"{' (dry run: nothing sent)' if llm.dry_run else ''}", file=sys.stderr)
         for e in st.get("errors", [])[:3]:
             print(f"pqc-sentinel: llm error: {e}", file=sys.stderr)
+        fb = report.fallback_entries()
+        if fb and not llm.dry_run:
+            print(f"pqc-sentinel: warning: {len(fb)} finding(s) kept the rule classifier's answer because the LLM "
+                  f"call failed or gave no answer; every output marks them as rule fallbacks", file=sys.stderr)
     for err in report.errors:
         print(f"pqc-sentinel: warning: could not parse {err['file']}: {err['error']}", file=sys.stderr)
 
