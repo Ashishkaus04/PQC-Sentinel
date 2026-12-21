@@ -110,13 +110,13 @@ permissions:
   actions: read
 steps:
   - uses: actions/checkout@v7
-  - uses: Ashishkaus04/PQC-Sentinel@v0   # or @v0.1.3 to pin an exact release
+  - uses: Ashishkaus04/PQC-Sentinel@v0   # or @v0.1.4 to pin an exact release
     with:
       path: .
       fail-on: none                    # start report-only; later, e.g. "actionable"
 ```
 
-`@v0` follows the newest 0.x release. Pin `@v0.1.3`, or a commit SHA, if you want the
+`@v0` follows the newest 0.x release. Pin `@v0.1.4`, or a commit SHA, if you want the
 scanner and its migration facts to change only when you choose. The action installs the
 scanner from its own checkout, so the action tag and the scanner version always match.
 
