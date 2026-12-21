@@ -220,8 +220,28 @@ pqc-sentinel scan . --classifier llm --llm-base-url http://localhost:11434/v1 --
 ```
 
 **This sends your source code to the model provider.** It is off by default and the rule
-classifier never sends anything. Answers are cached in `.pqc-sentinel-llm-cache/`. Whether it beats
-the rules has not been measured yet; the comparison on the locked test set will be reported here.
+classifier never sends anything. Answers are cached in `.pqc-sentinel-llm-cache/`.
+
+**How it compares (one run on the locked test set, Dec 2026, gemini-3.5-flash, prompt llm-v4).** The scores below
+are for findings the detector found that have a core label:
+
+| | Right | Needs review | Wrong |
+|---|---|---|---|
+| Rules, main split (149 findings, 18 repos) | 29.5% | 30.2% | 40.3% |
+| LLM, main split | **85.2%** | 2.7% | **12.1%** |
+| Rules, held-out repos (38 findings, 9 repos) | 26.3% | 65.8% | 7.9% |
+| LLM, held-out repos | **92.1%** | 5.3% | 2.6% |
+
+The LLM gets right the cases the rules can't see, where the algorithm is decided outside the code (a chip's
+ROM, a spec body, an identity provider). Caveats, so the number isn't oversold:
+- The labels are our own. They were written by an AI session reading code and docs, which is close to what the LLM
+  does, and an outside labeler hasn't checked them yet.
+- The prompt was written by someone who had seen the rule classifier's errors on this set. The most specific wording
+  was taken out before the run, but some leakage can't be ruled out.
+- The LLM almost never says "needs review", so when it's wrong it's confidently wrong, often for a whole repo.
+- On Gemini's free tier (20 requests a day) a mid-sized repo takes days. A paid key takes minutes.
+
+Full numbers: `ground-truth/v13-locked/RESULTS.md` (Run 2), kept outside this repository.
 
 The rule classifier now also prints a question for each `needs_review` finding (text, Markdown and
 SARIF), saying what a person has to answer to settle it.
