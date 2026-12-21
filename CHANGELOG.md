@@ -7,6 +7,11 @@ CLI, the JSON report or the migration classes.
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-21
+
+Opt-in LLM classifier (experimental) and review questions for `needs_review` findings. The rule
+classifier stays the default and is unchanged.
+
 ### Added
 
 - `needs_review` findings now carry a `question`: what a person has to answer to settle the class
@@ -209,7 +214,8 @@ First public release.
 - Classifying the migration is the weak part: 42% right on four unseen repositories. Treat
   the class as a suggestion to check. See the README and `docs/LIMITATIONS.md`.
 
-[Unreleased]: https://github.com/Ashishkaus04/PQC-Sentinel/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/Ashishkaus04/PQC-Sentinel/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/Ashishkaus04/PQC-Sentinel/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/Ashishkaus04/PQC-Sentinel/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/Ashishkaus04/PQC-Sentinel/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Ashishkaus04/PQC-Sentinel/compare/v0.1.0...v0.1.1
