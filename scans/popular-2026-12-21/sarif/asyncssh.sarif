@@ -1,0 +1,1555 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/ssh-sig-own",
+              "name": "SshSigOwn",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: change your code (ssh-sig-own)"
+              },
+              "fullDescription": {
+                "text": "Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+              },
+              "help": {
+                "text": "Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers.\n\nSources:\nhttps://www.openssh.org/releasenotes.html\nhttps://www.helpnetsecurity.com/2026/10/07/openssh-10-6-released/\nhttps://cryptography.io/en/latest/changelog/",
+                "markdown": "**Change your code.** Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers.\n\nSources:\n- <https://www.openssh.org/releasenotes.html>\n- <https://www.helpnetsecurity.com/2026/10/07/openssh-10-6-released/>\n- <https://cryptography.io/en/latest/changelog/>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "change_code",
+                  "security"
+                ],
+                "migration_class": "change_code",
+                "precision": "medium",
+                "security-severity": "7.0"
+              }
+            },
+            {
+              "id": "pqc/ssh-sig-via-lib",
+              "name": "SshSigViaLib",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (ssh-sig-via-lib)"
+              },
+              "fullDescription": {
+                "text": "Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6."
+              },
+              "help": {
+                "text": "Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6.\n\nSources:\nhttps://www.openssh.org/releasenotes.html\nhttps://www.helpnetsecurity.com/2026/10/07/openssh-10-6-released/",
+                "markdown": "**Upgrade a library.** Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6.\n\nSources:\n- <https://www.openssh.org/releasenotes.html>\n- <https://www.helpnetsecurity.com/2026/10/07/openssh-10-6-released/>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "medium",
+                "security-severity": "6.0"
+              }
+            },
+            {
+              "id": "pqc/ssh-kex-alg-legacy",
+              "name": "SshKexAlgLegacy",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: blocked on protocol/peer (ssh-kex-alg-legacy)"
+              },
+              "fullDescription": {
+                "text": "Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+              },
+              "help": {
+                "text": "Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9.\n\nSources:\nhttps://www.rfc-editor.org/rfc/rfc10042.html\nhttps://www.openssh.org/pq.html\nhttps://www.openssh.org/releasenotes.html\nhttps://www.paramiko.org/changelog.html",
+                "markdown": "**Blocked on protocol/peer.** Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9.\n\nSources:\n- <https://www.rfc-editor.org/rfc/rfc10042.html>\n- <https://www.openssh.org/pq.html>\n- <https://www.openssh.org/releasenotes.html>\n- <https://www.paramiko.org/changelog.html>"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "blocked_protocol"
+                ],
+                "migration_class": "blocked_protocol",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "pqc/no-protocol-evidence-closed-loop",
+              "name": "NoProtocolEvidenceClosedLoop",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: needs review (protocol unclear) (no-protocol-evidence-closed-loop)"
+              },
+              "fullDescription": {
+                "text": "Nothing around this code names a protocol or standard, and this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt). If only your own software (e.g. your server and your agents) speaks this format, you control both ends: move it to ML-DSA-65 / hybrid ML-KEM-768 (cryptography>=48) behind a version flag (change_code). If other implementations speak it too (a published or de-facto protocol), it is blocked on that protocol."
+              },
+              "help": {
+                "text": "Nothing around this code names a protocol or standard, and this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt). If only your own software (e.g. your server and your agents) speaks this format, you control both ends: move it to ML-DSA-65 / hybrid ML-KEM-768 (cryptography>=48) behind a version flag (change_code). If other implementations speak it too (a published or de-facto protocol), it is blocked on that protocol.",
+                "markdown": "**Needs review (protocol unclear).** Nothing around this code names a protocol or standard, and this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt). If only your own software (e.g. your server and your agents) speaks this format, you control both ends: move it to ML-DSA-65 / hybrid ML-KEM-768 (cryptography>=48) behind a version flag (change_code). If other implementations speak it too (a published or de-facto protocol), it is blocked on that protocol."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "needs_review"
+                ],
+                "migration_class": "needs_review",
+                "precision": "low"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/ronf/asyncssh/blob/6e7b7ef2e541096a782b804644958a5340cdbdd0/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA load via cryptography.hazmat.primitives.asymmetric.ec.derive_private_key: change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 114,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f76273b21f2bb05e26fa8443"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "construct",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA keygen via cryptography.hazmat.primitives.asymmetric.ec.generate_private_key: change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 126,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9ed89400dfbab938d6940f6b"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "generate",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA sign via priv_key.sign(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 141,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9ab8f4b0ff7a4b87605f5f02"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA load via cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey.from_encoded_point: change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 154,
+                  "startColumn": 19,
+                  "endLine": 155
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "ffc85530926f211d3fe77a78"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "construct",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via priv.private_key(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 105,
+                  "startColumn": 24,
+                  "endLine": 106
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "41fe573b28489836501db45a"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "construct",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA keygen via cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key: change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e0a12be365babbab9d202a83"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "generate",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA sign via priv_key.sign(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 136,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "67fb4ac8a0fa23e6f361bc1f"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via pub.public_key(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6be2fbf1043704e1c9b46322"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "construct",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "DSA load via priv.private_key(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/dsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e570d98aa23847fae7b8b858"
+          },
+          "properties": {
+            "algorithm": "DSA",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "construct",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "DSA keygen via cryptography.hazmat.primitives.asymmetric.dsa.generate_private_key: change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/dsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 117,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a1559fb263038d6e1d0f6cef"
+          },
+          "properties": {
+            "algorithm": "DSA",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "generate",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "DSA sign via priv_key.sign(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/dsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 128,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "61bb823fe49bb358325bb94d"
+          },
+          "properties": {
+            "algorithm": "DSA",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "DSA load via pub.public_key(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/dsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 142,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "14aa116c6791abe3cd0d712b"
+          },
+          "properties": {
+            "algorithm": "DSA",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "construct",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA verify via pub_key.verify(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 165,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9c4313e0ecb299be5fd2caa0"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "EdDSA load via cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.from_private_bytes: change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3fb5480d3a4ba5d6f7f8dd29"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "construct",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "EdDSA keygen via cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate: change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "bc68f1f0b57ec1cef2636faa"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "generate",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "EdDSA sign via priv_key.sign(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 105,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6eded69b4b6add6eb780cae2"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "EdDSA load via cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey.from_public_bytes: change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "4519077a27fed1066b2e7df5"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "construct",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA verify via pub_key.verify(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 170,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7d0ab5ff881ba420598f4060"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cert.public_key(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 244,
+                  "startColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "8abde992f97cac5a49505bfb"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via builder.sign(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 424,
+                  "startColumn": 12,
+                  "endLine": 425
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "06140ae79c305764063c9ec4"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "generate_x509_certificate",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "DSA verify via pub_key.verify(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/dsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 153,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "085a70d5cb3d436a0390b996"
+          },
+          "properties": {
+            "algorithm": "DSA",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "EdDSA verify via pub_key.verify(): change your code. Add the ssh-mldsa44-ed25519 key type (enabled in OpenSSH 10.6) using cryptography>=51 MLDSA44Ed25519PrivateKey. It is still an Internet-Draft and has already changed once, so ship it opt-in and keep classical key types for older peers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 130,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "cd31b84e750587a6a16af901"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-via-lib",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via privkey.sign(): upgrade a library. Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/pkcs11.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "38df1b1881f4c2ccd0131feb"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "python-pkcs11",
+            "function": "sign",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "ECDH key_exchange via self._priv_key.exchange(): blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 196,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "2906c1d0142fd8e1fa873647"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "operation": "key_exchange",
+            "severity": 9,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "get_shared_bytes",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "X25519 key_exchange via self._priv_key.exchange(): blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 151,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6f14f37a9db24c98afabfbff"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "operation": "key_exchange",
+            "severity": 9,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "get_shared_bytes",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "X448 key_exchange via self._priv_key.exchange(): blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 174,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5c394c2abc497b5e889ec2b5"
+          },
+          "properties": {
+            "algorithm": "X448",
+            "operation": "key_exchange",
+            "severity": 9,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "get_shared",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "DH key_exchange via self._priv_key.exchange(): blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/dh.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "137fdd077deebf87b4bad6ca"
+          },
+          "properties": {
+            "algorithm": "DH",
+            "operation": "key_exchange",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "get_shared",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "ECDH keygen via cryptography.hazmat.primitives.asymmetric.ec.generate_private_key: blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 180,
+                  "startColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6c8a8c39691fa8ae4eb90b0d"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "ECDH load via cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey.from_encoded_point: blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 193,
+                  "startColumn": 20,
+                  "endLine": 194
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "0cc432966a368a746268e617"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "get_shared_bytes",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "X25519 keygen via cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.generate: blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 140,
+                  "startColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "757be0ca33b046884dc75c2a"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "X25519 load via cryptography.hazmat.primitives.asymmetric.x25519.X25519PublicKey.from_public_bytes: blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 150,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "dcbf81b6f088afeeb448c96b"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "get_shared_bytes",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "X448 keygen via cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.generate: blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 163,
+                  "startColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "97ad794d4c838b336fefcf18"
+          },
+          "properties": {
+            "algorithm": "X448",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "X448 load via cryptography.hazmat.primitives.asymmetric.x448.X448PublicKey.from_public_bytes: blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/ed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 173,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "4f138f47b07036a632a632a5"
+          },
+          "properties": {
+            "algorithm": "X448",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "get_shared",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "DH keygen via self._pn.parameters().generate_private_key(): blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/dh.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "eab6771a37dfc4b90b5d77b0"
+          },
+          "properties": {
+            "algorithm": "DH",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "DH load via _DHPublicNumbers(peer_public, self._pn).public_key(): blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/dh.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "cd7f2080287a6905499a261f"
+          },
+          "properties": {
+            "algorithm": "DH",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "get_shared",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-alg-legacy",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "DH keygen via pow(base, exp, mod): blocked on protocol/peer. Hybrid mlkem768x25519-sha256 already exists in this project; this classical key exchange is kept for peers without it. Make sure the hybrid is preferred and plan to drop this once peers are on OpenSSH >= 9.9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/dsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 105,
+                  "startColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9db33f7f3535927ee09b00c6"
+          },
+          "properties": {
+            "algorithm": "DH",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "medium",
+            "library": "none (builtin pow)",
+            "function": "construct",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/no-protocol-evidence-closed-loop",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "RSA encrypt via pub_key.encrypt(): needs review (protocol unclear). Nothing around this code names a protocol or standard, and this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt). If only your own software (e.g. your server and your agents) speaks this format, you control both ends: move it to ML-DSA-65 / hybrid ML-KEM-768 (cryptography>=48) behind a version flag (change_code). If other implementations speak it too (a published or de-facto protocol), it is blocked on that protocol. Why unsure: no protocol evidence. Best guess: change your code. Question for you: Is your own software the only thing that creates and checks these signatures or ciphertexts, or does another implementation, a device or a spec also have to accept them?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 161,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "dc5a7099772761934910b25a"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "encrypt",
+            "severity": 9,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "encrypt",
+            "migration_class": "needs_review",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/no-protocol-evidence-closed-loop",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "RSA decrypt via priv_key.decrypt(): needs review (protocol unclear). Nothing around this code names a protocol or standard, and this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt). If only your own software (e.g. your server and your agents) speaks this format, you control both ends: move it to ML-DSA-65 / hybrid ML-KEM-768 (cryptography>=48) behind a version flag (change_code). If other implementations speak it too (a published or de-facto protocol), it is blocked on that protocol. Why unsure: no protocol evidence. Best guess: change your code. Question for you: Is your own software the only thing that creates and checks these signatures or ciphertexts, or does another implementation, a device or a spec also have to accept them?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "asyncssh/crypto/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 128,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a4f5084de7d9d8a82c5736f8"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "decrypt",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "decrypt",
+            "migration_class": "needs_review",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 109
+      }
+    }
+  ]
+}

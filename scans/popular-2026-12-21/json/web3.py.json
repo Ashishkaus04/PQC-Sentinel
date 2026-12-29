@@ -1,0 +1,78 @@
+{
+  "tool": {
+    "name": "pqc-sentinel",
+    "version": "0.1.4"
+  },
+  "rules_checked_on": "2026-12-07",
+  "root": "web3.py",
+  "paths": [
+    "."
+  ],
+  "files_scanned": 163,
+  "summary": {
+    "findings": 1,
+    "files_with_findings": 1,
+    "by_class": {
+      "change_code": 0,
+      "upgrade_library": 0,
+      "blocked_protocol": 1,
+      "needs_review": 0,
+      "already_hybrid": 0
+    },
+    "by_algorithm": {
+      "ECDSA": 1
+    },
+    "new_vs_baseline": null,
+    "hidden_below_min_confidence": 0,
+    "min_confidence": "low",
+    "classifier": "rules",
+    "llm_fallbacks_to_rules": null
+  },
+  "findings": [
+    {
+      "fingerprint": "4a3a4509389fa2f2df73c443",
+      "file": "web3/middleware/signing.py",
+      "line": 123,
+      "end_line": 123,
+      "column": 11,
+      "algorithm": "ECDSA",
+      "operation": "load",
+      "category": "key_loading",
+      "severity": 7,
+      "confidence": "high",
+      "evidence": [],
+      "library": "eth-account",
+      "qualified_call": "eth_account.Account.from_key",
+      "function": "private_key_to_account",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "",
+      "in_baseline": false,
+      "migration_class": "blocked_protocol",
+      "migration_rule": "blockchain",
+      "remediation": "The chain's consensus rules (or Nostr's NIPs) fix secp256k1. Track BIP-360 and successors; nothing to change in this code until a PQ signature type is activated.",
+      "remediation_ready": false,
+      "classification_confidence": "high",
+      "contexts": [
+        "blockchain",
+        "spec:blockchain"
+      ],
+      "sources": [
+        "https://cointelegraph.com/features/bitcoin-s-quantum-upgrade-path-what-bip-360-changes-and-what-it-does-not"
+      ],
+      "protocol": "blockchain",
+      "protocol_evidence": [
+        "imported by 1 file(s) implementing blockchain"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    }
+  ],
+  "errors": [],
+  "source": {
+    "repository": "https://github.com/ethereum/web3.py",
+    "commit": "507d31eb1ebf579a6f6866b563adfd5557d81e83"
+  }
+}

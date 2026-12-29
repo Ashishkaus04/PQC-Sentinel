@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/protocol-lib",
+              "name": "ProtocolLib",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (protocol-lib)"
+              },
+              "fullDescription": {
+                "text": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+              },
+              "help": {
+                "text": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project.",
+                "markdown": "**Upgrade a library.** The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "low",
+                "security-severity": "5.0"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/scrapy/scrapy/blob/d890731bd74d2da560df5d1e77e7004400fc1e82/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via service_identity.hazmat.verify_service_identity: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scrapy/core/downloader/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 162,
+                  "startColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d7f409a3f229f36c40c5b478"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "low",
+            "library": "service_identity (unknown library, fallback)",
+            "function": "verifyCallback",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 218
+      }
+    }
+  ]
+}

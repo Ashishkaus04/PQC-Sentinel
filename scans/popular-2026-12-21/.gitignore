@@ -1,0 +1,2 @@
+# The repo-wide .gitignore ignores *.json; keep the scan reports in this folder.
+!*.json

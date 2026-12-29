@@ -1,0 +1,31 @@
+#!/bin/sh
+# Clone the 29 projects at the scanned commits, then: pqc-sentinel scan . --exclude-tests --json <name>.json
+git clone -q https://github.com/aio-libs/aiohttp aiohttp && git -C aiohttp checkout -q 9129a460986afbe541518a23b724a19770c07e59
+git clone -q https://github.com/ansible/ansible ansible && git -C ansible checkout -q 439ded179564fd24b76b811545d57002da06a64e
+git clone -q https://github.com/ronf/asyncssh asyncssh && git -C asyncssh checkout -q 6e7b7ef2e541096a782b804644958a5340cdbdd0
+git clone -q https://github.com/authlib/authlib authlib && git -C authlib checkout -q 463ff2b3bd332bfabe92e188242820818d38b84a
+git clone -q https://github.com/boto/botocore botocore && git -C botocore checkout -q 3f4323cf9a96bfd70417325eb910f59b4bcbd3e7
+git clone -q https://github.com/certbot/certbot certbot && git -C certbot checkout -q e615fe96b7e0e805fdb4ca352d2e8d9fcc1ee817
+git clone -q https://github.com/django/django django && git -C django checkout -q 88a5954e4f3f97e2c19accc14a58ac1d9b2d9dfa
+git clone -q https://github.com/rthalley/dnspython dnspython && git -C dnspython checkout -q 8b9dc46a0e2c9ec6113694a454d03eb259220778
+git clone -q https://github.com/docker/docker-py docker-py && git -C docker-py checkout -q 5eb575b01de0dee1e72294b4f70e02056eef331c
+git clone -q https://github.com/fabric/fabric fabric && git -C fabric checkout -q ded51893f02c33d2bc7c157624c44a039a952037
+git clone -q https://github.com/googleapis/google-auth-library-python google-auth-library-python && git -C google-auth-library-python checkout -q 2ea24b03436765fa3cf279ce148482ff6332136b
+git clone -q https://github.com/encode/httpx httpx && git -C httpx checkout -q e347fb5e93b91f7cf63a575f595f33db8d90fe20
+git clone -q https://github.com/mitmproxy/mitmproxy mitmproxy && git -C mitmproxy checkout -q ea511942c7c154cc50ea567546bc503ecac8684c
+git clone -q https://github.com/oauthlib/oauthlib oauthlib && git -C oauthlib checkout -q 179287a5f9067aac7b1c0d71c4c5e083ccbf58f2
+git clone -q https://github.com/paramiko/paramiko paramiko && git -C paramiko checkout -q e93073265bd7d3347ccf9f04fc1d37708edf5ea2
+git clone -q https://github.com/duo-labs/py_webauthn py_webauthn && git -C py_webauthn checkout -q c9ba2b7dad6b76bec89e44c76c8ed81fc43287bb
+git clone -q https://github.com/jpadilla/pyjwt pyjwt && git -C pyjwt checkout -q 0d231bfe088fc9af9a102ad04533daa50cbb2ac5
+git clone -q https://github.com/pyca/pyopenssl pyopenssl && git -C pyopenssl checkout -q edd41a01e7853958afe578df97198400fc13c80f
+git clone -q https://github.com/IdentityPython/pysaml2 pysaml2 && git -C pysaml2 checkout -q 2fb5b50ad348e31f4847252c80261b89ccd9f053
+git clone -q https://github.com/mpdavis/python-jose python-jose && git -C python-jose checkout -q 018b310ddb8b50dcfd09a0c152117835a21dd656
+git clone -q https://github.com/theupdateframework/python-tuf python-tuf && git -C python-tuf checkout -q e7cfe1104beb45a385158b115347ca98133f7dbe
+git clone -q https://github.com/SAML-Toolkits/python3-saml python3-saml && git -C python3-saml checkout -q b1cdd1c2a8a1165a9af1a0fbcb44ed0f448b3652
+git clone -q https://github.com/psf/requests requests && git -C requests checkout -q 76dfda3dbbe33933fa68700320ad889a3b97aa6a
+git clone -q https://github.com/saltstack/salt salt && git -C salt checkout -q e1670d300d2f121ffe65eb6e862a489d19a33924
+git clone -q https://github.com/scrapy/scrapy scrapy && git -C scrapy checkout -q d890731bd74d2da560df5d1e77e7004400fc1e82
+git clone -q https://github.com/sigstore/sigstore-python sigstore-python && git -C sigstore-python checkout -q c98a5c4fa74492c9ba2db96f8c47c12adb8a9d05
+git clone -q https://github.com/twisted/twisted twisted && git -C twisted checkout -q d0d9334ecf88e1e5c30168864893856027da43d2
+git clone -q https://github.com/urllib3/urllib3 urllib3 && git -C urllib3 checkout -q 90afd7d87cb348c16094cc24493971324be928a0
+git clone -q https://github.com/ethereum/web3.py web3.py && git -C web3.py checkout -q 507d31eb1ebf579a6f6866b563adfd5557d81e83

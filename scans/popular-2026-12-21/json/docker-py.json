@@ -1,0 +1,82 @@
+{
+  "tool": {
+    "name": "pqc-sentinel",
+    "version": "0.1.4"
+  },
+  "rules_checked_on": "2026-12-07",
+  "root": "docker-py",
+  "paths": [
+    "."
+  ],
+  "files_scanned": 68,
+  "summary": {
+    "findings": 1,
+    "files_with_findings": 1,
+    "by_class": {
+      "change_code": 0,
+      "upgrade_library": 1,
+      "blocked_protocol": 0,
+      "needs_review": 0,
+      "already_hybrid": 0
+    },
+    "by_algorithm": {
+      "ANY": 1
+    },
+    "new_vs_baseline": null,
+    "hidden_below_min_confidence": 0,
+    "min_confidence": "low",
+    "classifier": "rules",
+    "llm_fallbacks_to_rules": null
+  },
+  "findings": [
+    {
+      "fingerprint": "aae4f01a78001265f040e5e1",
+      "file": "docker/transport/sshconn.py",
+      "line": 218,
+      "end_line": 218,
+      "column": 12,
+      "algorithm": "ANY",
+      "operation": "key_exchange",
+      "category": "key_exchange",
+      "severity": 8,
+      "confidence": "high",
+      "evidence": [],
+      "library": "paramiko",
+      "qualified_call": "self.ssh_client.connect()",
+      "function": "_connect",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "on key from sshconn.py:187",
+      "in_baseline": false,
+      "migration_class": "upgrade_library",
+      "migration_rule": "ssh-kex-via-lib",
+      "remediation": "Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it.",
+      "remediation_ready": true,
+      "classification_confidence": "high",
+      "contexts": [
+        "ssh",
+        "spec:ssh"
+      ],
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc10042.html",
+        "https://www.openssh.org/pq.html",
+        "https://www.openssh.org/releasenotes.html",
+        "https://www.paramiko.org/changelog.html"
+      ],
+      "protocol": "ssh",
+      "protocol_evidence": [
+        "uses paramiko",
+        "path"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    }
+  ],
+  "errors": [],
+  "source": {
+    "repository": "https://github.com/docker/docker-py",
+    "commit": "5eb575b01de0dee1e72294b4f70e02056eef331c"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": []
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/django/django/blob/88a5954e4f3f97e2c19accc14a58ac1d9b2d9dfa/"
+        }
+      },
+      "results": [],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 921
+      }
+    }
+  ]
+}

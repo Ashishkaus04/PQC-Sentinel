@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/blockchain",
+              "name": "Blockchain",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: blocked on protocol/peer (blockchain)"
+              },
+              "fullDescription": {
+                "text": "The chain's consensus rules (or Nostr's NIPs) fix secp256k1. Track BIP-360 and successors; nothing to change in this code until a PQ signature type is activated."
+              },
+              "help": {
+                "text": "The chain's consensus rules (or Nostr's NIPs) fix secp256k1. Track BIP-360 and successors; nothing to change in this code until a PQ signature type is activated.\n\nSources:\nhttps://cointelegraph.com/features/bitcoin-s-quantum-upgrade-path-what-bip-360-changes-and-what-it-does-not",
+                "markdown": "**Blocked on protocol/peer.** The chain's consensus rules (or Nostr's NIPs) fix secp256k1. Track BIP-360 and successors; nothing to change in this code until a PQ signature type is activated.\n\nSources:\n- <https://cointelegraph.com/features/bitcoin-s-quantum-upgrade-path-what-bip-360-changes-and-what-it-does-not>"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "blocked_protocol"
+                ],
+                "migration_class": "blocked_protocol",
+                "precision": "high"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/ethereum/web3.py/blob/507d31eb1ebf579a6f6866b563adfd5557d81e83/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/blockchain",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ECDSA load via eth_account.Account.from_key: blocked on protocol/peer. The chain's consensus rules (or Nostr's NIPs) fix secp256k1. Track BIP-360 and successors; nothing to change in this code until a PQ signature type is activated."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web3/middleware/signing.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "4a3a4509389fa2f2df73c443"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "eth-account",
+            "function": "private_key_to_account",
+            "migration_class": "blocked_protocol",
+            "protocol": "blockchain",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 163
+      }
+    }
+  ]
+}

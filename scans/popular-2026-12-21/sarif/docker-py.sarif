@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/ssh-kex-via-lib",
+              "name": "SshKexViaLib",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (ssh-kex-via-lib)"
+              },
+              "fullDescription": {
+                "text": "Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it."
+              },
+              "help": {
+                "text": "Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it.\n\nSources:\nhttps://www.rfc-editor.org/rfc/rfc10042.html\nhttps://www.openssh.org/pq.html\nhttps://www.openssh.org/releasenotes.html\nhttps://www.paramiko.org/changelog.html",
+                "markdown": "**Upgrade a library.** Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it.\n\nSources:\n- <https://www.rfc-editor.org/rfc/rfc10042.html>\n- <https://www.openssh.org/pq.html>\n- <https://www.openssh.org/releasenotes.html>\n- <https://www.paramiko.org/changelog.html>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "high",
+                "security-severity": "8.0"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/docker/docker-py/blob/5eb575b01de0dee1e72294b4f70e02056eef331c/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/ssh-kex-via-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY key_exchange via self.ssh_client.connect(): upgrade a library. Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker/transport/sshconn.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 218,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "aae4f01a78001265f040e5e1"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "key_exchange",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "paramiko",
+            "function": "_connect",
+            "migration_class": "upgrade_library",
+            "protocol": "ssh",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 68
+      }
+    }
+  ]
+}

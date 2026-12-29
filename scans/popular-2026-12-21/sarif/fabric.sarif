@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/ssh-kex-via-lib",
+              "name": "SshKexViaLib",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (ssh-kex-via-lib)"
+              },
+              "fullDescription": {
+                "text": "Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it."
+              },
+              "help": {
+                "text": "Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it.\n\nSources:\nhttps://www.rfc-editor.org/rfc/rfc10042.html\nhttps://www.openssh.org/pq.html\nhttps://www.openssh.org/releasenotes.html\nhttps://www.paramiko.org/changelog.html",
+                "markdown": "**Upgrade a library.** Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it.\n\nSources:\n- <https://www.rfc-editor.org/rfc/rfc10042.html>\n- <https://www.openssh.org/pq.html>\n- <https://www.openssh.org/releasenotes.html>\n- <https://www.paramiko.org/changelog.html>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "high",
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "pqc/ssh-sig-via-lib",
+              "name": "SshSigViaLib",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (ssh-sig-via-lib)"
+              },
+              "fullDescription": {
+                "text": "Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6."
+              },
+              "help": {
+                "text": "Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6.\n\nSources:\nhttps://www.openssh.org/releasenotes.html\nhttps://www.helpnetsecurity.com/2026/10/07/openssh-10-6-released/",
+                "markdown": "**Upgrade a library.** Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6.\n\nSources:\n- <https://www.openssh.org/releasenotes.html>\n- <https://www.helpnetsecurity.com/2026/10/07/openssh-10-6-released/>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "medium",
+                "security-severity": "6.0"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/fabric/fabric/blob/ded51893f02c33d2bc7c157624c44a039a952037/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/ssh-kex-via-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY key_exchange via self.client.connect(): upgrade a library. Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fabric/connection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 672,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "1b85912a658a39fc50b47e57"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "key_exchange",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "paramiko",
+            "function": "open",
+            "migration_class": "upgrade_library",
+            "protocol": "ssh",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-via-lib",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via paramiko.PKey.from_path: upgrade a library. Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fabric/auth.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 101,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "affe3d787193519002d28e89"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "paramiko",
+            "function": "get_pubkeys",
+            "migration_class": "upgrade_library",
+            "protocol": "ssh",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-via-lib",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via paramiko.PKey.from_path: upgrade a library. Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fabric/auth.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 120,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c757b90428cc70feca72c38e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "paramiko",
+            "function": "get_pubkeys",
+            "migration_class": "upgrade_library",
+            "protocol": "ssh",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-sig-via-lib",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via paramiko.PKey.from_path: upgrade a library. Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fabric/auth.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 138,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "721c7528ecb608e0a640c9db"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "paramiko",
+            "function": "get_pubkeys",
+            "migration_class": "upgrade_library",
+            "protocol": "ssh",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 24
+      }
+    }
+  ]
+}

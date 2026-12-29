@@ -1,0 +1,620 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/protocol-lib",
+              "name": "ProtocolLib",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (protocol-lib)"
+              },
+              "fullDescription": {
+                "text": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+              },
+              "help": {
+                "text": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project.",
+                "markdown": "**Upgrade a library.** The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "low",
+                "security-severity": "7.0"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/theupdateframework/python-tuf/blob/e7cfe1104beb45a385158b115347ca98133f7dbe/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA keygen via securesystemslib.signer.CryptoSigner.generate_ecdsa: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/manual_repo/basic_repo.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 161,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "fa9ba7be48c162eaa0979273"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA keygen via securesystemslib.signer.CryptoSigner.generate_ecdsa: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/manual_repo/basic_repo.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 175,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "1697ce4c2f9712fda8a77138"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA keygen via securesystemslib.signer.CryptoSigner.generate_ecdsa: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/manual_repo/basic_repo.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 241,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "53e42dc00bb7553b4e330e60"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA keygen via securesystemslib.signer.CryptoSigner.generate_ecdsa: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/manual_repo/basic_repo.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 337,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "39e9f351951b8f894f5bcbd6"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA keygen via securesystemslib.signer.CryptoSigner.generate_ecdsa: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/manual_repo/hashed_bin_delegation.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 146,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "965f0fe37f78df9125fbaeb0"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA keygen via securesystemslib.signer.CryptoSigner.generate_ecdsa: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/manual_repo/succinct_hash_bin_delegations.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c6613a5d78d663e12bbebea8"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA keygen via securesystemslib.signer.CryptoSigner.generate_ecdsa: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/manual_repo/succinct_hash_bin_delegations.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a04462e571e659c35ddea706"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA keygen via securesystemslib.signer.CryptoSigner.generate_ecdsa: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/repository/_simplerepo.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 79,
+                  "startColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9da48d9a17eec7a919adaac1"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "__init__",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA keygen via securesystemslib.signer.CryptoSigner.generate_ecdsa: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/uploader/_localrepo.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 125,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "292d07dc775d9b7944b75414"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "add_delegation",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via securesystemslib.signer.Key.from_dict: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/repository/_simplerepo.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 174,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "923728f40fa764829252e933"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "submit_delegation",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via securesystemslib.signer.Signer.from_priv_key_uri: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/uploader/_localrepo.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3baf2864856b26e411040d12"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "close",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via securesystemslib.signer.Key.from_dict: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tuf/api/_payload.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 582,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f3ee6d08b11826340154ebc7"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "from_dict",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via securesystemslib.signer.Key.from_dict: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tuf/api/_payload.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1492,
+                  "startColumn": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3adeabf1e7ff749aff038416"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "from_dict",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via signer.sign(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tuf/api/metadata.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 377,
+                  "startColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d39cb919a4c7cbf1a75e80e8"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "sign",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via key.verify_signature(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tuf/api/_payload.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 461,
+                  "startColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "70d17a4cc4945e35d34de764"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "securesystemslib",
+            "function": "get_verification_result",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 26
+      }
+    }
+  ]
+}

@@ -1,0 +1,773 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/spec-no-pq",
+              "name": "SpecNoPq",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: blocked on protocol/peer (spec-no-pq)"
+              },
+              "fullDescription": {
+                "text": "XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+              },
+              "help": {
+                "text": "XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine.",
+                "markdown": "**Blocked on protocol/peer.** XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "blocked_protocol"
+                ],
+                "migration_class": "blocked_protocol",
+                "precision": "medium"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/IdentityPython/pysaml2/blob/2fb5b50ad348e31f4847252c80261b89ccd9f053/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY encrypt via xmlsec1 (via subprocess): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/sigver.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 667,
+                  "startColumn": 20,
+                  "endLine": 676
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "b60fc06f8c47bc8a390a3229"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "encrypt",
+            "severity": 8,
+            "detection_confidence": "medium",
+            "classification_confidence": "medium",
+            "library": "xmlsec1",
+            "function": "encrypt",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY encrypt via xmlsec1 (via subprocess): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/sigver.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 708,
+                  "startColumn": 20,
+                  "endLine": 719
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "eb81d50968ffc3f37784ef04"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "encrypt",
+            "severity": 8,
+            "detection_confidence": "medium",
+            "classification_confidence": "medium",
+            "library": "xmlsec1",
+            "function": "encrypt_assertion",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ECDSA load via ca_cert_crypto.public_key(): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/cert.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 338,
+                  "startColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "63b53a3c3014fb04f2bfdd02"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA load via cryptography.hazmat.primitives.serialization.load_pem_private_key: blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/cryptography/asymmetric.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "ee3296263ac054d8ab7c70fe"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "load_pem_private_key",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA sign via rsakey.sign(): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/cryptography/asymmetric.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "275af776cb2d3931dde8a3fc"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "key_sign",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA load via cert.public_key(): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/sigver.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 450,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "1fbea7aac156e2630d53cc02"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "extract_rsa_key_from_x509_cert",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY decrypt via xmlsec1 (via subprocess): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/sigver.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 742,
+                  "startColumn": 20,
+                  "endLine": 749
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5c5c574b49f5617bb6003d41"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "decrypt",
+            "severity": 7,
+            "detection_confidence": "medium",
+            "classification_confidence": "medium",
+            "library": "xmlsec1",
+            "function": "decrypt",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY keygen via k.generate_key(): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/cert.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 139,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "68f5f862fa57b73812d60140"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_certificate",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via cert.sign(): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/cert.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 161,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "85230d871cb591cd8ac0025e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_certificate",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY load via OpenSSL.crypto.load_privatekey: blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/cert.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 247,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "76666cc1fdfa1af3bd822738"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_cert_signed_certificate",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY load via OpenSSL.crypto.load_privatekey: blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/cert.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 249,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d35271464ab1aaaa201c817b"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_cert_signed_certificate",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via cert.sign(): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/cert.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 259,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "4b903f5bbba998501bb96016"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_cert_signed_certificate",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA verify via ca_public_key.verify(): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/cert.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 342,
+                  "startColumn": 17,
+                  "endLine": 347
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "791139e36198bb0503b2b348"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ECDSA verify via ca_public_key.verify(): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/cert.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 354,
+                  "startColumn": 17,
+                  "endLine": 358
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "feb7ff45d1b06315d605a0a5"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA verify via rsakey.verify(): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/cryptography/asymmetric.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "1ce69a8a9105d8d1b0a90fac"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "key_verify",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via xmlsec1 (via subprocess): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/sigver.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 773,
+                  "startColumn": 20,
+                  "endLine": 780
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c9ddaafb36fa4816be588963"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "medium",
+            "library": "xmlsec1",
+            "function": "sign_statement",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via xmlsec.sign: blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/sigver.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 907,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5b6b9a1ca2e719c60a2704f1"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "medium",
+            "library": "pyXMLSecurity",
+            "function": "sign_statement",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY verify via xmlsec1 (via subprocess): blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/sigver.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 813,
+                  "startColumn": 20,
+                  "endLine": 824
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "2014decc71c0a97a83517b6c"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "medium",
+            "classification_confidence": "medium",
+            "library": "xmlsec1",
+            "function": "validate_signature",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY verify via xmlsec.verify: blocked on protocol/peer. XML Signature/SAML: ML-DSA URIs for XMLDSig are only in an Internet-Draft (draft-eastlake-rfc9231bis-xmlsec-uris), and the IdP/SP on the other side decides. Blocked until the URIs are standardized and partners accept them; adding ML-DSA opt-in is fine."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/saml2/sigver.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 934,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "39d739597b3f1eef07ed15f1"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "medium",
+            "classification_confidence": "medium",
+            "library": "pyXMLSecurity",
+            "function": "validate_signature",
+            "migration_class": "blocked_protocol",
+            "protocol": "xmldsig_saml",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 150
+      }
+    }
+  ]
+}

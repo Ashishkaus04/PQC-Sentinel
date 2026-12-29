@@ -1,0 +1,818 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/spec-pq-ready-own",
+              "name": "SpecPqReadyOwn",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: change your code (spec-pq-ready-own)"
+              },
+              "fullDescription": {
+                "text": "TLS key exchange: offer the hybrid X25519MLKEM768 group (draft-ietf-tls-ecdhe-mlkem, default in OpenSSL 3.5 and major browsers). If a TLS library does the handshake, upgrade it instead of changing this code."
+              },
+              "help": {
+                "text": "TLS key exchange: offer the hybrid X25519MLKEM768 group (draft-ietf-tls-ecdhe-mlkem, default in OpenSSL 3.5 and major browsers). If a TLS library does the handshake, upgrade it instead of changing this code.\n\nSources:\nhttps://cryptography.io/en/latest/changelog/\nhttps://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/\nhttps://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/\nhttps://postquantum.com/security-pqc/openssl-3-5-pqc-default/\nhttps://docs.python.org/3.15/library/ssl.html\nhttps://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/\nhttps://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173",
+                "markdown": "**Change your code.** TLS key exchange: offer the hybrid X25519MLKEM768 group (draft-ietf-tls-ecdhe-mlkem, default in OpenSSL 3.5 and major browsers). If a TLS library does the handshake, upgrade it instead of changing this code.\n\nSources:\n- <https://cryptography.io/en/latest/changelog/>\n- <https://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/>\n- <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>\n- <https://postquantum.com/security-pqc/openssl-3-5-pqc-default/>\n- <https://docs.python.org/3.15/library/ssl.html>\n- <https://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/>\n- <https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "change_code",
+                  "security"
+                ],
+                "migration_class": "change_code",
+                "precision": "medium",
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "pqc/protocol-lib",
+              "name": "ProtocolLib",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (protocol-lib)"
+              },
+              "fullDescription": {
+                "text": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+              },
+              "help": {
+                "text": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project.",
+                "markdown": "**Upgrade a library.** The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "low",
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "pqc/spec-pq-ready-lib",
+              "name": "SpecPqReadyLib",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (spec-pq-ready-lib)"
+              },
+              "fullDescription": {
+                "text": "TLS key exchange: offer the hybrid X25519MLKEM768 group (draft-ietf-tls-ecdhe-mlkem, default in OpenSSL 3.5 and major browsers). If a TLS library does the handshake, upgrade it instead of changing this code. The protocol code lives in a dependency: upgrade it once it supports this."
+              },
+              "help": {
+                "text": "TLS key exchange: offer the hybrid X25519MLKEM768 group (draft-ietf-tls-ecdhe-mlkem, default in OpenSSL 3.5 and major browsers). If a TLS library does the handshake, upgrade it instead of changing this code. The protocol code lives in a dependency: upgrade it once it supports this.\n\nSources:\nhttps://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/\nhttps://postquantum.com/security-pqc/openssl-3-5-pqc-default/\nhttps://docs.python.org/3.15/library/ssl.html\nhttps://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/\nhttps://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173",
+                "markdown": "**Upgrade a library.** TLS key exchange: offer the hybrid X25519MLKEM768 group (draft-ietf-tls-ecdhe-mlkem, default in OpenSSL 3.5 and major browsers). If a TLS library does the handshake, upgrade it instead of changing this code. The protocol code lives in a dependency: upgrade it once it supports this.\n\nSources:\n- <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>\n- <https://postquantum.com/security-pqc/openssl-3-5-pqc-default/>\n- <https://docs.python.org/3.15/library/ssl.html>\n- <https://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/>\n- <https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "medium",
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "pqc/spec-depends",
+              "name": "SpecDepends",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: needs review (protocol unclear) (spec-depends)"
+              },
+              "fullDescription": {
+                "text": "Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is."
+              },
+              "help": {
+                "text": "Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is.\n\nSources:\nhttps://www.rfc-editor.org/info/rfc9881\nhttps://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/\nhttps://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173",
+                "markdown": "**Needs review (protocol unclear).** Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is.\n\nSources:\n- <https://www.rfc-editor.org/info/rfc9881>\n- <https://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/>\n- <https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173>"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "needs_review"
+                ],
+                "migration_class": "needs_review",
+                "precision": "low"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/mitmproxy/mitmproxy/blob/ea511942c7c154cc50ea567546bc503ecac8684c/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/spec-pq-ready-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY key_exchange via context.set_tmp_ecdh(): change your code. TLS key exchange: offer the hybrid X25519MLKEM768 group (draft-ietf-tls-ecdhe-mlkem, default in OpenSSL 3.5 and major browsers). If a TLS library does the handshake, upgrade it instead of changing this code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/net/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 176,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d7ea7bad2111d0c30f349b35"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "key_exchange",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "_create_ssl_context",
+            "migration_class": "change_code",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "DH key_exchange via OpenSSL.SSL._lib.PEM_read_bio_DHparams(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/certs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 596,
+                  "startColumn": 18,
+                  "endLine": 601
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "50bece089ba80991291b0282"
+          },
+          "properties": {
+            "algorithm": "DH",
+            "operation": "key_exchange",
+            "severity": 8,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "load_dhparam",
+            "migration_class": "upgrade_library",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-pq-ready-lib",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "DH key_exchange via SSL._lib.SSL_CTX_set_tmp_dh(): upgrade a library. TLS key exchange: offer the hybrid X25519MLKEM768 group (draft-ietf-tls-ecdhe-mlkem, default in OpenSSL 3.5 and major browsers). If a TLS library does the handshake, upgrade it instead of changing this code. The protocol code lives in a dependency: upgrade it once it supports this."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/net/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 292,
+                  "startColumn": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5aa757a7a4aae358adb53b23"
+          },
+          "properties": {
+            "algorithm": "DH",
+            "operation": "key_exchange",
+            "severity": 8,
+            "detection_confidence": "medium",
+            "classification_confidence": "medium",
+            "library": "OpenSSL (native)",
+            "function": "create_client_proxy_context",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via aioquic.quic.configuration.QuicConfiguration: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/proxy/layers/quic/_client_hello_parser.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 23,
+                  "endLine": 64
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c2f7847fe0e79c370562133c"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "low",
+            "library": "aioquic (unknown library, fallback)",
+            "function": "quic_parse_client_hello_from_datagrams",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via aioquic.quic.configuration.QuicConfiguration: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/proxy/layers/quic/_stream_layers.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 632,
+                  "startColumn": 12,
+                  "endLine": 651
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3ed21214a2e4afd7ddaf69a1"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "low",
+            "library": "aioquic (unknown library, fallback)",
+            "function": "tls_settings_to_configuration",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "RSA keygen via cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key: needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: cites RFC 5280; cites RFC 7093; path. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/certs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 327,
+                  "startColumn": 19,
+                  "endLine": 330
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "ef5a1a423c690e0830f73ea9"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "create_ca",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via cert.sign(): needs review (protocol unclear). TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand. Why unsure: package description names tls: 'An interactive, SSL/TLS-capable intercepting proxy for HTTP/1, HTTP/2, and WebSo'. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/contrib/check_ssl_pinning.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "1510008fd07c021b0db4c9ec"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyOpenSSL",
+            "function": "monkey_dummy_cert",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY load via tls_start.ssl_conn.use_privatekey(): needs review (protocol unclear). TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand. Why unsure: enclosing code names it; cites RFC 6066; names it; package cites it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/addons/tlsconfig.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 281,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "0935100bb1b399b89eaaefb6"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyOpenSSL",
+            "function": "tls_start_client",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY load via self._cert.public_key(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: cites RFC 5280; cites RFC 7093; path. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/certs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 201,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f6f946646abfcfb1f0a64d65"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "public_key",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY load via self._cert.public_key(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: cites RFC 5280; cites RFC 7093; path. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/certs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 252,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a8381494d04d0084f2bb78e5"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "keyinfo",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via builder.sign(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: cites RFC 5280; cites RFC 7093; path. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/certs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 368,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "4e4372131a97d65e06b8365e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "create_ca",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cacert.public_key(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: enclosing code cites RFC 5280; enclosing code cites RFC 7093; cites RFC 5280; cites RFC 7093; path. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/certs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 427,
+                  "startColumn": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "70b1d44690f82d39ae1c95a9"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "dummy_cert",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cacert.public_key(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: enclosing code cites RFC 5280; enclosing code cites RFC 7093; cites RFC 5280; cites RFC 7093; path. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/certs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 471,
+                  "startColumn": 66
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "b94ec702e4801907f8f1fcf7"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "dummy_cert",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via builder.sign(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: enclosing code cites RFC 5280; enclosing code cites RFC 7093; cites RFC 5280; cites RFC 7093; path. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/certs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 493,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c2cf5e0eb005bf15ddf06d2d"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "dummy_cert",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via builder.sign(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: cites RFC 5280; cites RFC 7093; path. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/certs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 517,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "52a6488933632e37fcb28280"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "dummy_crl",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_private_key: needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: cites RFC 5280; cites RFC 7093; path. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/certs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 829,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "039425c088ee506f01701af0"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "load_pem_private_key",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY load via context.use_privatekey_file(): needs review (protocol unclear). TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand. Why unsure: cites RFC 9147; cites RFC 6347; path; names it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/net/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 229,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "21e1a06c8e2340345c87054a"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyOpenSSL",
+            "function": "create_proxy_server_context",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY load via ssl_context.use_privatekey_file(): needs review (protocol unclear). TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand. Why unsure: package description names tls: 'An interactive, SSL/TLS-capable intercepting proxy for HTTP/1, HTTP/2, and WebSo'. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mitmproxy/proxy/server.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 560,
+                  "startColumn": 13,
+                  "endLine": 564
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9f099975477fba60ba6eb80d"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyOpenSSL",
+            "function": "tls_start_client",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 331
+      }
+    }
+  ]
+}

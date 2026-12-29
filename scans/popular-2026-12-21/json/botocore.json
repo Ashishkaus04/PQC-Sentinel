@@ -1,0 +1,161 @@
+{
+  "tool": {
+    "name": "pqc-sentinel",
+    "version": "0.1.4"
+  },
+  "rules_checked_on": "2026-12-07",
+  "root": "botocore",
+  "paths": [
+    "."
+  ],
+  "files_scanned": 79,
+  "summary": {
+    "findings": 3,
+    "files_with_findings": 2,
+    "by_class": {
+      "change_code": 0,
+      "upgrade_library": 3,
+      "blocked_protocol": 0,
+      "needs_review": 0,
+      "already_hybrid": 0
+    },
+    "by_algorithm": {
+      "ECDSA": 3
+    },
+    "new_vs_baseline": null,
+    "hidden_below_min_confidence": 0,
+    "min_confidence": "low",
+    "classifier": "rules",
+    "llm_fallbacks_to_rules": null
+  },
+  "findings": [
+    {
+      "fingerprint": "e174283d095c4817e00a238f",
+      "file": "botocore/credentials.py",
+      "line": 2562,
+      "end_line": 2562,
+      "column": 16,
+      "algorithm": "ECDSA",
+      "operation": "sign",
+      "category": "signing",
+      "severity": 7,
+      "confidence": "high",
+      "evidence": [],
+      "library": "awscrt",
+      "qualified_call": "private_key.sign()",
+      "function": "_build_dpop_header",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "on key from credentials.py:2750",
+      "in_baseline": false,
+      "migration_class": "upgrade_library",
+      "migration_rule": "kms-with-pq",
+      "remediation": "The cloud KMS offers ML-DSA keys (AWS KMS, Google Cloud KMS). Create an ML-DSA key and handle its key spec in this signer.",
+      "remediation_ready": true,
+      "classification_confidence": "medium",
+      "contexts": [
+        "jose",
+        "kms_with_pq"
+      ],
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures",
+        "https://cloud.google.com/blog/products/identity-security/future-proofing-data-integrity-quantum-safe-digital-signatures-in-cloud-kms",
+        "https://developer.hashicorp.com/vault/api-docs/secret/transit"
+      ],
+      "protocol": "",
+      "protocol_evidence": [],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "81c7ebce0137eebe8cdfc1b7",
+      "file": "botocore/credentials.py",
+      "line": 2750,
+      "end_line": 2750,
+      "column": 19,
+      "algorithm": "ECDSA",
+      "operation": "load",
+      "category": "key_loading",
+      "severity": 7,
+      "confidence": "high",
+      "evidence": [],
+      "library": "awscrt",
+      "qualified_call": "awscrt.crypto.EC.new_key_from_der_data",
+      "function": "_load_private_key",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "",
+      "in_baseline": false,
+      "migration_class": "upgrade_library",
+      "migration_rule": "kms-with-pq",
+      "remediation": "The cloud KMS offers ML-DSA keys (AWS KMS, Google Cloud KMS). Create an ML-DSA key and handle its key spec in this signer.",
+      "remediation_ready": true,
+      "classification_confidence": "medium",
+      "contexts": [
+        "jose",
+        "kms_with_pq"
+      ],
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures",
+        "https://cloud.google.com/blog/products/identity-security/future-proofing-data-integrity-quantum-safe-digital-signatures-in-cloud-kms",
+        "https://developer.hashicorp.com/vault/api-docs/secret/transit"
+      ],
+      "protocol": "",
+      "protocol_evidence": [],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "c1a6559db97b898c63a7616b",
+      "file": "botocore/crt/auth.py",
+      "line": 288,
+      "end_line": 301,
+      "column": 25,
+      "algorithm": "ECDSA",
+      "operation": "sign",
+      "category": "signing",
+      "severity": 7,
+      "confidence": "high",
+      "evidence": [],
+      "library": "awscrt",
+      "qualified_call": "awscrt.auth.AwsSigningConfig",
+      "function": "add_auth",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "algorithm chosen by a constant argument",
+      "in_baseline": false,
+      "migration_class": "upgrade_library",
+      "migration_rule": "kms-with-pq",
+      "remediation": "The cloud KMS offers ML-DSA keys (AWS KMS, Google Cloud KMS). Create an ML-DSA key and handle its key spec in this signer.",
+      "remediation_ready": true,
+      "classification_confidence": "medium",
+      "contexts": [
+        "kms_with_pq",
+        "spec:jose",
+        "jose"
+      ],
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures",
+        "https://cloud.google.com/blog/products/identity-security/future-proofing-data-integrity-quantum-safe-digital-signatures-in-cloud-kms",
+        "https://developer.hashicorp.com/vault/api-docs/secret/transit"
+      ],
+      "protocol": "jose",
+      "protocol_evidence": [
+        "imported by 1 file(s) implementing jose"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    }
+  ],
+  "errors": [],
+  "source": {
+    "repository": "https://github.com/boto/botocore",
+    "commit": "3f4323cf9a96bfd70417325eb910f59b4bcbd3e7"
+  }
+}

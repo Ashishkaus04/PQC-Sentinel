@@ -1,0 +1,918 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/idp-fixed-alg",
+              "name": "IdpFixedAlg",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: blocked on protocol/peer (idp-fixed-alg)"
+              },
+              "fullDescription": {
+                "text": "The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+              },
+              "help": {
+                "text": "The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates).\n\nSources:\nhttps://datatracker.ietf.org/doc/rfc9964/history/",
+                "markdown": "**Blocked on protocol/peer.** The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates).\n\nSources:\n- <https://datatracker.ietf.org/doc/rfc9964/history/>"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "blocked_protocol"
+                ],
+                "migration_class": "blocked_protocol",
+                "precision": "medium"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/googleapis/google-auth-library-python/blob/2ea24b03436765fa3cf279ce148482ff6332136b/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA load via cert.public_key(): blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/_cryptography_rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "591b322b77e0599ed1eae1d1"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_string",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA load via cryptography.hazmat.primitives.serialization.load_pem_public_key: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/_cryptography_rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a987e1be6ef0eb43b508397d"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_string",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA sign via self._key.sign(): blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/_cryptography_rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "0f6df80ad054ea93b2e6e50a"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA load via cryptography.hazmat.primitives.serialization.load_pem_private_key: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/_cryptography_rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 133,
+                  "startColumn": 23,
+                  "endLine": 135
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "4fb177bbbf7a4baface1e1ae"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_string",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA load via rsa.PublicKey.load_pkcs1: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/_python_rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 125,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "37a484e5bbd974798c7c448e"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "rsa",
+            "function": "from_string",
+            "migration_class": "blocked_protocol",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA load via rsa.PublicKey.load_pkcs1: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/_python_rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c08a6d3733181aeaac5c8d53"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "rsa",
+            "function": "from_string",
+            "migration_class": "blocked_protocol",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA sign via rsa.pkcs1.sign: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/_python_rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 162,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6f3dd87e342943c76887a3e4"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "rsa",
+            "function": "sign",
+            "migration_class": "blocked_protocol",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA load via rsa.key.PrivateKey.load_pkcs1: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/_python_rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 186,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "62382ff7fe2f8bec371b8c31"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "rsa",
+            "function": "from_string",
+            "migration_class": "blocked_protocol",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA load via rsa.key.PrivateKey.load_pkcs1: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/_python_rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 193,
+                  "startColumn": 27,
+                  "endLine": 195
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e97714336240cc21679e4de8"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "rsa",
+            "function": "from_string",
+            "migration_class": "blocked_protocol",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ECDSA load via cert.public_key(): blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/es.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 124,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "bf483c5a30dcc5f87a9c0d17"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_string",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ECDSA load via cryptography.hazmat.primitives.serialization.load_pem_public_key: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/es.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d66cb98e08c9cbe8628e69a5"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_string",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ECDSA sign via self._key.sign(): blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/es.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 170,
+                  "startColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d7908500a8a668bef1768147"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ECDSA load via cryptography.hazmat.primitives.serialization.load_pem_private_key: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/es.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 199,
+                  "startColumn": 23,
+                  "endLine": 201
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "46bf1292392b24f148abe26a"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_string",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA verify via self._pubkey.verify(): blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/_cryptography_rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "fd8fb80f3039778744eb2b4b"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_private_key: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/_cryptography_rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 150,
+                  "startColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f6e5f8b00a7dfc7ce1a29b88"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "__setstate__",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA verify via rsa.pkcs1.verify: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/_python_rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "614b7343d93315ae45c01555"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "rsa",
+            "function": "verify",
+            "migration_class": "blocked_protocol",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ECDSA verify via self._pubkey.verify(): blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/es.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "626cf6c79cb05043f08ceece"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_private_key: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/crypt/es.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 220,
+                  "startColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3a9e9ee23c9a8a7c0317c0c4"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "__setstate__",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY load via OpenSSL.crypto.load_privatekey: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/transport/_mtls_helper.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 452,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5776ff6a9520ae7ed1340e04"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "decrypt_private_key",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY load via OpenSSL.crypto.load_privatekey: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/transport/requests.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 218,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6665cb9590c775edce087374"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "__init__",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY load via OpenSSL.crypto.load_privatekey: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/auth/transport/urllib3.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 188,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3a25d994693da5e7c712b888"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "_make_mutual_tls_http",
+            "migration_class": "blocked_protocol",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY load via jwks_client.get_signing_key_from_jwt(): blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/oauth2/id_token.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 145,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "736a440fc9d71dfb01a80819"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "PyJWT",
+            "function": "verify_token",
+            "migration_class": "blocked_protocol",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY verify via jwt.decode: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "google/oauth2/id_token.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 146,
+                  "startColumn": 16,
+                  "endLine": 151
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "75d239eddf77bce19f27094a"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "medium",
+            "library": "jwt",
+            "function": "verify_token",
+            "migration_class": "blocked_protocol",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 98
+      }
+    }
+  ]
+}

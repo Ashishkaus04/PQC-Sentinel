@@ -1,0 +1,210 @@
+{
+  "tool": {
+    "name": "pqc-sentinel",
+    "version": "0.1.4"
+  },
+  "rules_checked_on": "2026-12-07",
+  "root": "oauthlib",
+  "paths": [
+    "."
+  ],
+  "files_scanned": 79,
+  "summary": {
+    "findings": 4,
+    "files_with_findings": 2,
+    "by_class": {
+      "change_code": 0,
+      "upgrade_library": 1,
+      "blocked_protocol": 3,
+      "needs_review": 0,
+      "already_hybrid": 0
+    },
+    "by_algorithm": {
+      "RSA": 4
+    },
+    "new_vs_baseline": null,
+    "hidden_below_min_confidence": 0,
+    "min_confidence": "low",
+    "classifier": "rules",
+    "llm_fallbacks_to_rules": null
+  },
+  "findings": [
+    {
+      "fingerprint": "1857a75861772717d4fef14f",
+      "file": "oauthlib/common.py",
+      "line": 286,
+      "end_line": 286,
+      "column": 11,
+      "algorithm": "RSA",
+      "operation": "config",
+      "category": "configuration",
+      "severity": 7,
+      "confidence": "high",
+      "evidence": [],
+      "library": "jwt",
+      "qualified_call": "jwt.decode",
+      "function": "verify_signed_token",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "algorithm chosen by name: RS256",
+      "in_baseline": false,
+      "migration_class": "upgrade_library",
+      "migration_rule": "jose-lib-no-pq",
+      "remediation": "This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms.",
+      "remediation_ready": false,
+      "classification_confidence": "high",
+      "contexts": [
+        "jose",
+        "spec:jose"
+      ],
+      "sources": [
+        "https://pypi.org/project/jwcrypto/",
+        "https://github.com/authlib/joserfc/issues/131",
+        "https://opencbom.com/writing/ssh-jwt-post-quantum/",
+        "https://datatracker.ietf.org/doc/rfc9964/history/"
+      ],
+      "protocol": "jose",
+      "protocol_evidence": [
+        "uses PyJWT",
+        "cites RFC 6749",
+        "cites draft-ietf-oauth-v2-http-mac-01"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "197a0eefb7924d5718ae706a",
+      "file": "oauthlib/oauth1/rfc5849/signature.py",
+      "line": 595,
+      "end_line": 595,
+      "column": 11,
+      "algorithm": "RSA",
+      "operation": "load",
+      "category": "key_loading",
+      "severity": 7,
+      "confidence": "high",
+      "evidence": [],
+      "library": "PyJWT",
+      "qualified_call": "alg.prepare_key()",
+      "function": "_prepare_key_plus",
+      "variable": "alg",
+      "status": "vulnerable",
+      "context_note": "",
+      "in_baseline": false,
+      "migration_class": "blocked_protocol",
+      "migration_rule": "spec-no-pq",
+      "remediation": "OAuth 1.0 (RFC 5849) only defines RSA-SHA1 for public-key signatures and is frozen. The fix is moving the integration off OAuth 1.0, not changing this code.",
+      "remediation_ready": false,
+      "classification_confidence": "medium",
+      "contexts": [
+        "jose",
+        "spec:oauth1"
+      ],
+      "sources": [],
+      "protocol": "oauth1",
+      "protocol_evidence": [
+        "cites RFC 5849",
+        "path",
+        "names it",
+        "package cites it"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "864dc2ae5c98c3a9208cff09",
+      "file": "oauthlib/oauth1/rfc5849/signature.py",
+      "line": 647,
+      "end_line": 647,
+      "column": 8,
+      "algorithm": "RSA",
+      "operation": "sign",
+      "category": "signing",
+      "severity": 7,
+      "confidence": "high",
+      "evidence": [],
+      "library": "PyJWT",
+      "qualified_call": "alg.sign()",
+      "function": "_sign_rsa",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "on key from signature.py:577",
+      "in_baseline": false,
+      "migration_class": "blocked_protocol",
+      "migration_rule": "spec-no-pq",
+      "remediation": "OAuth 1.0 (RFC 5849) only defines RSA-SHA1 for public-key signatures and is frozen. The fix is moving the integration off OAuth 1.0, not changing this code.",
+      "remediation_ready": false,
+      "classification_confidence": "medium",
+      "contexts": [
+        "jose",
+        "spec:oauth1"
+      ],
+      "sources": [],
+      "protocol": "oauth1",
+      "protocol_evidence": [
+        "enclosing code cites RFC 5849",
+        "enclosing code names it",
+        "cites RFC 5849",
+        "path",
+        "names it",
+        "package cites it"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "5353e1846d0776f71e5da4b5",
+      "file": "oauthlib/oauth1/rfc5849/signature.py",
+      "line": 715,
+      "end_line": 715,
+      "column": 20,
+      "algorithm": "RSA",
+      "operation": "verify",
+      "category": "verification",
+      "severity": 6,
+      "confidence": "high",
+      "evidence": [],
+      "library": "PyJWT",
+      "qualified_call": "alg.verify()",
+      "function": "_verify_rsa",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "on key from signature.py:577",
+      "in_baseline": false,
+      "migration_class": "blocked_protocol",
+      "migration_rule": "spec-no-pq",
+      "remediation": "OAuth 1.0 (RFC 5849) only defines RSA-SHA1 for public-key signatures and is frozen. The fix is moving the integration off OAuth 1.0, not changing this code.",
+      "remediation_ready": false,
+      "classification_confidence": "medium",
+      "contexts": [
+        "jose",
+        "spec:oauth1"
+      ],
+      "sources": [],
+      "protocol": "oauth1",
+      "protocol_evidence": [
+        "enclosing code cites RFC 5849",
+        "enclosing code names it",
+        "cites RFC 5849",
+        "path",
+        "names it",
+        "package cites it"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    }
+  ],
+  "errors": [],
+  "source": {
+    "repository": "https://github.com/oauthlib/oauthlib",
+    "commit": "179287a5f9067aac7b1c0d71c4c5e083ccbf58f2"
+  }
+}

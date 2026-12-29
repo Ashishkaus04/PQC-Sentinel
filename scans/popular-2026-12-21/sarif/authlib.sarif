@@ -1,0 +1,2946 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/jose-own",
+              "name": "JoseOwn",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: change your code (jose-own)"
+              },
+              "fullDescription": {
+                "text": "Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+              },
+              "help": {
+                "text": "Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers.\n\nSources:\nhttps://datatracker.ietf.org/doc/rfc9964/history/\nhttps://cryptography.io/en/latest/changelog/\nhttps://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/",
+                "markdown": "**Change your code.** Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers.\n\nSources:\n- <https://datatracker.ietf.org/doc/rfc9964/history/>\n- <https://cryptography.io/en/latest/changelog/>\n- <https://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "change_code",
+                  "security"
+                ],
+                "migration_class": "change_code",
+                "precision": "high",
+                "security-severity": "7.0"
+              }
+            },
+            {
+              "id": "pqc/jose-lib-no-pq",
+              "name": "JoseLibNoPq",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (jose-lib-no-pq)"
+              },
+              "fullDescription": {
+                "text": "This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+              },
+              "help": {
+                "text": "This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms.\n\nSources:\nhttps://pypi.org/project/jwcrypto/\nhttps://github.com/authlib/joserfc/issues/131\nhttps://opencbom.com/writing/ssh-jwt-post-quantum/\nhttps://datatracker.ietf.org/doc/rfc9964/history/",
+                "markdown": "**Upgrade a library.** This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms.\n\nSources:\n- <https://pypi.org/project/jwcrypto/>\n- <https://github.com/authlib/joserfc/issues/131>\n- <https://opencbom.com/writing/ssh-jwt-post-quantum/>\n- <https://datatracker.ietf.org/doc/rfc9964/history/>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "high",
+                "security-severity": "6.0"
+              }
+            },
+            {
+              "id": "pqc/protocol-lib",
+              "name": "ProtocolLib",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (protocol-lib)"
+              },
+              "fullDescription": {
+                "text": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+              },
+              "help": {
+                "text": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project.",
+                "markdown": "**Upgrade a library.** The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "low",
+                "security-severity": "6.0"
+              }
+            },
+            {
+              "id": "pqc/jose-own-kex",
+              "name": "JoseOwnKex",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: blocked on protocol/peer (jose-own-kex)"
+              },
+              "fullDescription": {
+                "text": "JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them."
+              },
+              "help": {
+                "text": "JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them.\n\nSources:\nhttps://datatracker.ietf.org/doc/draft-ietf-jose-pqc-kem/\nhttps://datatracker.ietf.org/doc/draft-ietf-cose-hpke-pq-pqt/",
+                "markdown": "**Blocked on protocol/peer.** JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them.\n\nSources:\n- <https://datatracker.ietf.org/doc/draft-ietf-jose-pqc-kem/>\n- <https://datatracker.ietf.org/doc/draft-ietf-cose-hpke-pq-pqt/>"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "blocked_protocol"
+                ],
+                "migration_class": "blocked_protocol",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "pqc/spec-no-pq",
+              "name": "SpecNoPq",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: blocked on protocol/peer (spec-no-pq)"
+              },
+              "fullDescription": {
+                "text": "OAuth 1.0 (RFC 5849) only defines RSA-SHA1 for public-key signatures and is frozen. The fix is moving the integration off OAuth 1.0, not changing this code."
+              },
+              "help": {
+                "text": "OAuth 1.0 (RFC 5849) only defines RSA-SHA1 for public-key signatures and is frozen. The fix is moving the integration off OAuth 1.0, not changing this code.",
+                "markdown": "**Blocked on protocol/peer.** OAuth 1.0 (RFC 5849) only defines RSA-SHA1 for public-key signatures and is frozen. The fix is moving the integration off OAuth 1.0, not changing this code."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "blocked_protocol"
+                ],
+                "migration_class": "blocked_protocol",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "pqc/idp-fixed-alg",
+              "name": "IdpFixedAlg",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: blocked on protocol/peer (idp-fixed-alg)"
+              },
+              "fullDescription": {
+                "text": "The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+              },
+              "help": {
+                "text": "The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates).\n\nSources:\nhttps://datatracker.ietf.org/doc/rfc9964/history/",
+                "markdown": "**Blocked on protocol/peer.** The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates).\n\nSources:\n- <https://datatracker.ietf.org/doc/rfc9964/history/>"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "blocked_protocol"
+                ],
+                "migration_class": "blocked_protocol",
+                "precision": "medium"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/authlib/authlib/blob/463ff2b3bd332bfabe92e188242820818d38b84a/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDH load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7517/_cryptography_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "1515ace21df0928b05e8d6e4"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_pem_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDH load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7517/_cryptography_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d605a82bdbf6fb8d567e092a"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_pem_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDH load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7517/_cryptography_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "49c5537d6c32a68088dfdb3e"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_pem_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDH load via private_numbers.private_key(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/ec_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "dc495bd1c892fc457e6d5a41"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_private_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA load via public_numbers.public_key(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/ec_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 79,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "8a326104f8e40ffac596a740"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_public_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDH keygen via cryptography.hazmat.primitives.asymmetric.ec.generate_private_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/ec_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 19,
+                  "endLine": 105
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "db18241b7f5d60d7df0e79ac"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "generate_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA sign via op_key.sign(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/jws_algs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "859eab1e7245432940c43747"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "medium",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA sign via op_key.sign(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/jws_algs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 133,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c755a40eb2dc09f425fc9e45"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "medium",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA sign via op_key.sign(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/jws_algs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 180,
+                  "startColumn": 16,
+                  "endLine": 186
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "23721b52506081f39372d8b5"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "medium",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via numbers.private_key(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/rsa_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9b4510980508f81334aa1bb6"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_private_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via numbers.public_key(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/rsa_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5ccdd592d7161d3e9a56f10d"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_public_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA keygen via cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/rsa_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 19,
+                  "endLine": 82
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "be05928f7be6c1a43c779044"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "generate_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_ssh_public_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7517/_cryptography_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "695395350f5e8af2c6623fb0"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_pem_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_public_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7517/_cryptography_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "994d9251547fc7389056970e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_pem_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_public_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7517/_cryptography_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "19cbf25c0c7439dabebf1232"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_pem_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cert.public_key(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7517/_cryptography_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c8d7042e88f51ea9c53796b8"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_pem_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_public_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7517/_cryptography_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d47049ecb05208537ca31d1d"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_pem_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA verify via op_key.verify(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/jws_algs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "666962a6ed2775eeecf61b99"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA verify via op_key.verify(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/jws_algs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 151,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "bd199111e75f1b25070caced"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA verify via op_key.verify(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/jws_algs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 191,
+                  "startColumn": 13,
+                  "endLine": 199
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a2257d8f2b6127398daed628"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_ssh_public_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/oct_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "edb79e2d87160f1b98df3400"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "_is_ssh_public_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via op_key.sign(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc8037/jws_eddsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "85c5afe5bf48b63956e16a16"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.from_private_bytes: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc8037/okp_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "66c5c313b873bc2f588f37d6"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_private_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey.from_public_bytes: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc8037/okp_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "085dd38bf32bb98f9abb8eb5"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "load_public_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY keygen via cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc8037/okp_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5efccb4f687321b5e22a65cc"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "generate_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via op_key.verify(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc8037/jws_eddsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "b3be350d222a621fc872d385"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.import_key: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/_joserfc_helpers.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "0b51bcedbda3837f9a657c61"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "import_any_key",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.import_key: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/_joserfc_helpers.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "ce053b8da2f085e6e39e3bc3"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "import_any_key",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.KeySet.import_key_set: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/_joserfc_helpers.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e0604aea87313366e96cddf2"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "import_any_key",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.import_key: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/_joserfc_helpers.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "8d04fccdde0bbdbf2e7fe3b6"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "import_any_key",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.KeySet.import_key_set: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/integrations/base_client/async_openid.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a7b1d94c2bb35d78c68114f0"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_decode_jwt",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.KeySet.import_key_set: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/integrations/base_client/async_openid.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "4c9b50a0c0d09d3c0f196f09"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_decode_jwt",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.KeySet.import_key_set: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/integrations/base_client/sync_openid.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 174,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "904b2a56f86af18cf767048c"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_decode_jwt",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.KeySet.import_key_set: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/integrations/base_client/sync_openid.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 181,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "81989b601d8972fb3281b689"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_decode_jwt",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via joserfc.jwt.encode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc7523/assertion.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "bc174234c62a1341fa64515b"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "sign_jwt_bearer_assertion",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.OctKey.import_key: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc7523/auth.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9a8c1d77251edf17504a3711"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "low",
+            "library": "joserfc (unknown library, fallback)",
+            "function": "sign",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.import_key: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc7523/auth.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "604314cc063165c66d0aa78e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "sign",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via joserfc.jwt.encode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc7523/token.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 24,
+                  "endLine": 98
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "0b8c9e33616c1b37f20e4c7a"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "generate",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.KeySet.import_key_set: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc7591/claims.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 238,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6fd09b4d44fa2dc32efd1192"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "validate_jwks",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via joserfc.jwt.encode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc9068/token.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 304,
+                  "startColumn": 24,
+                  "endLine": 309
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "0bc3aab0454d102fe7ac33fa"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "access_token_generator",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.OctKey.import_key: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc9101/authorization_server.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 212,
+                  "startColumn": 24
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "4096f33bf43f2e87b4663b95"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "low",
+            "library": "joserfc (unknown library, fallback)",
+            "function": "resolve_key",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via joserfc.jwt.encode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc9728/models.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 265,
+                  "startColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e341a3cf08668adb5c0d50bd"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "sign_metadata",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.KeySet.import_key_set: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oidc/backchannel/logout_token.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "b9ffe53fa35167670e120316"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "create_logout_token",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.import_key: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oidc/backchannel/logout_token.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f303762760d22aa27bb7e365"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "create_logout_token",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via joserfc.jwt.encode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oidc/backchannel/logout_token.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "aa2df124c27b5d0d296f1637"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "create_logout_token",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.OctKey.import_key: upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oidc/core/client_auth.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "54e1f9e3095d98a6cb652aef"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "low",
+            "library": "joserfc (unknown library, fallback)",
+            "function": "resolve_client_public_key",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via joserfc.jwt.encode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oidc/core/grants/code.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 138,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "16c4a40e3a1f1b35dcb8addf"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "encode_id_token",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via joserfc.jwt.encode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oidc/core/grants/implicit.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 267,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "8b680a3f81f70f5bb0bcc339"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "process_implicit_token",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via joserfc.jwt.encode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oidc/core/grants/util.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 334,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a1e2627c4bf5763ff60a30d3"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "generate_id_token",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via joserfc.jwt.encode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oidc/core/userinfo.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 104,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c02134d093a472d53b2fab6b"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "__call__",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.KeySet.import_key_set: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oidc/rpinitiated/end_session.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 205,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "b3cf06fc85d84cd597a457e0"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_validate_id_token_hint",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via joserfc.jwk.KeySet.import_key_set: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oidc/rpinitiated/end_session.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 296,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "b7039010689c52f8655ae274"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "get_algorithms",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/integrations/base_client/async_openid.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6fa0a4c51f38bba58e711b48"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_decode_jwt",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/integrations/base_client/async_openid.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "70061520e612ccb7f2e84d4e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_decode_jwt",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/integrations/base_client/sync_openid.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 176,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7177a4671741851e65e50986"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_decode_jwt",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/integrations/base_client/sync_openid.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 182,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7a0ccd7e2cbd780a17b27701"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_decode_jwt",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/drafts/id_jag.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 274,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9671909e11764be681271d18"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_process_assertion_claims",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc7523/client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9b8b7c9d3dfa4684a89aff38"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "process_assertion_claims",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc7523/jwt_bearer.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "0dcc2903d9e51d54b277c559"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "process_assertion_claims",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc7523/validator.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6fc1ac4639ff1f09dba1f67e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "authenticate_token",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc7591/endpoint.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 111,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7c0d2d50d97e99ad2df22d70"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "extract_software_statement",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc9068/token_validator.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 113,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "cf61f04cec6ad64d42dc6b9d"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "authenticate_token",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth2/rfc9101/authorization_server.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 235,
+                  "startColumn": 30,
+                  "endLine": 237
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3ce56e3ce59bfabae81d5f19"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_decode_request_object",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oidc/core/grants/util.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 516,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a8bf74ea4715f5c5e3fa61f8"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_decode_id_token_hint",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-lib-no-pq",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via joserfc.jwt.decode: upgrade a library. This JOSE library has no ML-DSA yet. Upgrade when it ships RFC 9964 algorithms, or move to jwcrypto>=1.6.3, which has them; then add ML-DSA to the allowed algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oidc/rpinitiated/end_session.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 214,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c5133ccd72f5b04eb792f054"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "joserfc",
+            "function": "_validate_id_token_hint",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own-kex",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "RSA encrypt via op_key.encrypt(): blocked on protocol/peer. JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/jwe_algs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "49240d4125c55b22938f8376"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "encrypt",
+            "severity": 9,
+            "detection_confidence": "medium",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "wrap",
+            "migration_class": "blocked_protocol",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own-kex",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY key_exchange via private_key.exchange(): blocked on protocol/peer. JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/ec_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f2f737c67c4b79b932b65635"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "key_exchange",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "exchange_shared_key",
+            "migration_class": "blocked_protocol",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own-kex",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "RSA decrypt via op_key.decrypt(): blocked on protocol/peer. JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc7518/jwe_algs.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a51f615608e7a00a807910e6"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "decrypt",
+            "severity": 8,
+            "detection_confidence": "medium",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "unwrap",
+            "migration_class": "blocked_protocol",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own-kex",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "ANY key_exchange via private_key.exchange(): blocked on protocol/peer. JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/jose/rfc8037/okp_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e1a3681ece87343b2245160f"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "key_exchange",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "exchange_shared_key",
+            "migration_class": "blocked_protocol",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "RSA load via cryptography.hazmat.primitives.serialization.load_pem_private_key: blocked on protocol/peer. OAuth 1.0 (RFC 5849) only defines RSA-SHA1 for public-key signatures and is frozen. The fix is moving the integration off OAuth 1.0, not changing this code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth1/rfc5849/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 11,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "ade67237eb2ad9ed243e5276"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign_sha1",
+            "migration_class": "blocked_protocol",
+            "protocol": "oauth1",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "RSA sign via key.sign(): blocked on protocol/peer. OAuth 1.0 (RFC 5849) only defines RSA-SHA1 for public-key signatures and is frozen. The fix is moving the integration off OAuth 1.0, not changing this code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth1/rfc5849/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3a8ec99787db103103562301"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign_sha1",
+            "migration_class": "blocked_protocol",
+            "protocol": "oauth1",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "RSA load via cryptography.hazmat.primitives.serialization.load_pem_public_key: blocked on protocol/peer. OAuth 1.0 (RFC 5849) only defines RSA-SHA1 for public-key signatures and is frozen. The fix is moving the integration off OAuth 1.0, not changing this code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth1/rfc5849/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "356232007073e93a4999526f"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify_sha1",
+            "migration_class": "blocked_protocol",
+            "protocol": "oauth1",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/idp-fixed-alg",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "RSA keygen via joserfc.jwk.RSAKey.generate_key: blocked on protocol/peer. The identity provider (Google, Microsoft) decides which key and signature types it accepts for this credential (JWS algorithms such as RS256/ES256, or client certificates). Switch when it accepts ML-DSA (RFC 9964 for JWS, RFC 9881 for certificates)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/_oauth_provider.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 139,
+                  "startColumn": 27,
+                  "endLine": 141
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5923d07dc779650446fe8f70"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "joserfc",
+            "function": "__init__",
+            "migration_class": "blocked_protocol",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "RSA verify via key.verify(): blocked on protocol/peer. OAuth 1.0 (RFC 5849) only defines RSA-SHA1 for public-key signatures and is frozen. The fix is moving the integration off OAuth 1.0, not changing this code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "authlib/oauth1/rfc5849/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "89d28493e3d93ce730e55705"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify_sha1",
+            "migration_class": "blocked_protocol",
+            "protocol": "oauth1",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 249
+      }
+    }
+  ]
+}

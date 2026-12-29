@@ -1,0 +1,1351 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/jose-own",
+              "name": "JoseOwn",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: change your code (jose-own)"
+              },
+              "fullDescription": {
+                "text": "Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+              },
+              "help": {
+                "text": "Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers.\n\nSources:\nhttps://datatracker.ietf.org/doc/rfc9964/history/\nhttps://cryptography.io/en/latest/changelog/\nhttps://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/",
+                "markdown": "**Change your code.** Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers.\n\nSources:\n- <https://datatracker.ietf.org/doc/rfc9964/history/>\n- <https://cryptography.io/en/latest/changelog/>\n- <https://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "change_code",
+                  "security"
+                ],
+                "migration_class": "change_code",
+                "precision": "high",
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "pqc/jose-own-kex",
+              "name": "JoseOwnKex",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: blocked on protocol/peer (jose-own-kex)"
+              },
+              "fullDescription": {
+                "text": "JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them."
+              },
+              "help": {
+                "text": "JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them.\n\nSources:\nhttps://datatracker.ietf.org/doc/draft-ietf-jose-pqc-kem/\nhttps://datatracker.ietf.org/doc/draft-ietf-cose-hpke-pq-pqt/",
+                "markdown": "**Blocked on protocol/peer.** JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them.\n\nSources:\n- <https://datatracker.ietf.org/doc/draft-ietf-jose-pqc-kem/>\n- <https://datatracker.ietf.org/doc/draft-ietf-cose-hpke-pq-pqt/>"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "blocked_protocol"
+                ],
+                "migration_class": "blocked_protocol",
+                "precision": "medium"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/mpdavis/python-jose/blob/018b310ddb8b50dcfd09a0c152117835a21dd656/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "DH key_exchange via pow(base, exp, mod): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "1014871a1c00dd4a0d20c57e"
+          },
+          "properties": {
+            "algorithm": "DH",
+            "operation": "key_exchange",
+            "severity": 8,
+            "detection_confidence": "low",
+            "classification_confidence": "high",
+            "library": "none (builtin pow)",
+            "function": "_rsa_recover_prime_factors",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA load via cryptography.hazmat.primitives.serialization.load_pem_public_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c04db5417d2442c4b6d4a32d"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f9739be2bbb228f9937b4bf2"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA load via private.private_key(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 104,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6ef168cab12168699dedac01"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "_process_jwk",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA load via public.public_key(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7468bd69534db4fa740cbdfb"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "_process_jwk",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA sign via self.prepared_key.sign(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 139,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "de4bc485ee3e2246882bde56"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via cryptography.hazmat.primitives.serialization.load_pem_public_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 250,
+                  "startColumn": 41
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5366169ae1c486fd2a777a25"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 252,
+                  "startColumn": 41
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6c1b505b6264b936c61849ec"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via public.public_key(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 268,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "4b11f46282253e8a140d6b2c"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "_process_jwk",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via private.private_key(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 298,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6319b6d925617129e9a8690d"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "_process_jwk",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via key.public_key(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 302,
+                  "startColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6bdafbc1e80f15513d11e535"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "_process_cert",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA sign via self.prepared_key.sign(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 306,
+                  "startColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "75b884edd68fe75be1da3f68"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA load via ecdsa.VerifyingKey.from_pem: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/ecdsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "65398ed1679bc20ab6c51ee2"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "ecdsa",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA load via ecdsa.SigningKey.from_pem: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/ecdsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9fa5cc124be5f459fdcded7b"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "ecdsa",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA load via ecdsa.keys.SigningKey.from_secret_exponent: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/ecdsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a757a68973a4c65d75c5f28c"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "ecdsa",
+            "function": "_process_jwk",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA load via ecdsa.keys.VerifyingKey.from_public_point: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/ecdsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "da7d6cb1c5bfd27aa150e762"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "ecdsa",
+            "function": "_process_jwk",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA sign via self.prepared_key.sign(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/ecdsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 16,
+                  "endLine": 101
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3f0bc70de10286303f23cf8b"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "ecdsa",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via rsa.PublicKey.load_pkcs1: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 152,
+                  "startColumn": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c87dd7d9b3afbd4c16a3f1b2"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "rsa",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via rsa.PublicKey.load_pkcs1_openssl_pem: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 155,
+                  "startColumn": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "0638cc8f788b32172f41e4a8"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "rsa",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via rsa.PrivateKey.load_pkcs1: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 158,
+                  "startColumn": 46
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "44a5dd2d58041926ca57eda5"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "rsa",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via rsa.PrivateKey.load_pkcs1: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 169,
+                  "startColumn": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "402f32b52e9e252dd5391628"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "rsa",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via rsa.PublicKey: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 183,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "b17830ac9a5dd3959cc4bd3d"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "rsa",
+            "function": "_process_jwk",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via rsa.PrivateKey: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 198,
+                  "startColumn": 24
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "cbaaa61102cdb00f5c99bde0"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "rsa",
+            "function": "_process_jwk",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via rsa.PrivateKey: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 201,
+                  "startColumn": 24
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "fc88981f5b2073c40e855fc7"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "rsa",
+            "function": "_process_jwk",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA sign via rsa.sign: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 204,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7c5cdc934f5dddb5afd4be4a"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "rsa",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via rsa.PublicKey: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 221,
+                  "startColumn": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7c7ccd158870b88c4baf3a42"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "rsa",
+            "function": "public_key",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA verify via self.prepared_key.verify(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 145,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e7234f9e7564f70804dfaf7a"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA verify via self.public_key().prepared_key.verify(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 316,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f2235e69d45b964af4ad5353"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA verify via self.prepared_key.verify(): change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/ecdsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 105,
+                  "startColumn": 20,
+                  "endLine": 107
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3f3611aedc78b5eb667e29ce"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "ecdsa",
+            "function": "verify",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA verify via rsa.verify: change your code. Implement ML-DSA-44/65/87 JWS (RFC 9964, kty AKP) with cryptography>=48 hazmat.primitives.asymmetric.mldsa. Keep the classical algorithms for existing issuers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 210,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5d78231ab2e024522b955bbb"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "rsa",
+            "function": "verify",
+            "migration_class": "change_code",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own-kex",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "RSA encrypt via self.prepared_key.encrypt(): blocked on protocol/peer. JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 380,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "aebd44c45ea43dd09b84e61a"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "encrypt",
+            "severity": 9,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "wrap_key",
+            "migration_class": "blocked_protocol",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own-kex",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "RSA encrypt via rsa.encrypt: blocked on protocol/peer. JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 275,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "bcefffe28f0bca2a4be76f70"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "encrypt",
+            "severity": 9,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "rsa",
+            "function": "wrap_key",
+            "migration_class": "blocked_protocol",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own-kex",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "RSA decrypt via self.prepared_key.decrypt(): blocked on protocol/peer. JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/cryptography_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 388,
+                  "startColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "84bad8d715ddab6761cb48aa"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "decrypt",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "unwrap_key",
+            "migration_class": "blocked_protocol",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/jose-own-kex",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "RSA decrypt via rsa.decrypt: blocked on protocol/peer. JOSE/COSE key agreement or key wrap: ML-KEM for JOSE/COSE is still an Internet-Draft (draft-ietf-jose-pqc-kem, COSE-HPKE PQ). Keep this path; add the ML-KEM algorithms opt-in once the recipients you encrypt to support them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "jose/backends/rsa_backend.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 280,
+                  "startColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e9e13896fb189c7b7e368183"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "decrypt",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "rsa",
+            "function": "unwrap_key",
+            "migration_class": "blocked_protocol",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 17
+      }
+    }
+  ]
+}
