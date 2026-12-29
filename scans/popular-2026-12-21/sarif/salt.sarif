@@ -1,0 +1,4142 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/own-protocol",
+              "name": "OwnProtocol",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: change your code (own-protocol)"
+              },
+              "fullDescription": {
+                "text": "This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+              },
+              "help": {
+                "text": "This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout.\n\nSources:\nhttps://cryptography.io/en/latest/changelog/\nhttps://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/\nhttps://pypi.org/project/pycryptodome/4.7.0/",
+                "markdown": "**Change your code.** This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout.\n\nSources:\n- <https://cryptography.io/en/latest/changelog/>\n- <https://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/>\n- <https://pypi.org/project/pycryptodome/4.7.0/>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "change_code",
+                  "security"
+                ],
+                "migration_class": "change_code",
+                "precision": "medium",
+                "security-severity": "9.0"
+              }
+            },
+            {
+              "id": "pqc/own-system-ca",
+              "name": "OwnSystemCa",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: change your code (own-system-ca)"
+              },
+              "fullDescription": {
+                "text": "This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+              },
+              "help": {
+                "text": "This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5).\n\nSources:\nhttps://cryptography.io/en/latest/changelog/\nhttps://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/\nhttps://www.rfc-editor.org/info/rfc9881",
+                "markdown": "**Change your code.** This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5).\n\nSources:\n- <https://cryptography.io/en/latest/changelog/>\n- <https://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/>\n- <https://www.rfc-editor.org/info/rfc9881>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "change_code",
+                  "security"
+                ],
+                "migration_class": "change_code",
+                "precision": "medium",
+                "security-severity": "7.0"
+              }
+            },
+            {
+              "id": "pqc/openpgp-tool",
+              "name": "OpenpgpTool",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (openpgp-tool)"
+              },
+              "fullDescription": {
+                "text": "The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+              },
+              "help": {
+                "text": "The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key.\n\nSources:\nhttps://datatracker.ietf.org/doc/rfc9980/\nhttps://postquantum.com/security-pqc/post-quantum-openpgp-rfc-9980/",
+                "markdown": "**Upgrade a library.** The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key.\n\nSources:\n- <https://datatracker.ietf.org/doc/rfc9980/>\n- <https://postquantum.com/security-pqc/post-quantum-openpgp-rfc-9980/>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "low",
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "pqc/ssh-kex-via-lib",
+              "name": "SshKexViaLib",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (ssh-kex-via-lib)"
+              },
+              "fullDescription": {
+                "text": "Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it."
+              },
+              "help": {
+                "text": "Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it.\n\nSources:\nhttps://www.rfc-editor.org/rfc/rfc10042.html\nhttps://www.openssh.org/pq.html\nhttps://www.openssh.org/releasenotes.html\nhttps://www.paramiko.org/changelog.html",
+                "markdown": "**Upgrade a library.** Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it.\n\nSources:\n- <https://www.rfc-editor.org/rfc/rfc10042.html>\n- <https://www.openssh.org/pq.html>\n- <https://www.openssh.org/releasenotes.html>\n- <https://www.paramiko.org/changelog.html>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "high",
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "pqc/protocol-lib",
+              "name": "ProtocolLib",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (protocol-lib)"
+              },
+              "fullDescription": {
+                "text": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+              },
+              "help": {
+                "text": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project.",
+                "markdown": "**Upgrade a library.** The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "low",
+                "security-severity": "7.0"
+              }
+            },
+            {
+              "id": "pqc/spec-pq-spec-only",
+              "name": "SpecPqSpecOnly",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: blocked on protocol/peer (spec-pq-spec-only)"
+              },
+              "fullDescription": {
+                "text": "CMS/S-MIME/PDF signatures: ML-DSA (RFC 9882) and ML-KEM (RFC 9936) are specified for CMS, but the verifiers (mail clients, PDF readers, timestamping services) mostly don't accept them yet. Add ML-DSA as an opt-in, keep classical as the default until verifiers catch up."
+              },
+              "help": {
+                "text": "CMS/S-MIME/PDF signatures: ML-DSA (RFC 9882) and ML-KEM (RFC 9936) are specified for CMS, but the verifiers (mail clients, PDF readers, timestamping services) mostly don't accept them yet. Add ML-DSA as an opt-in, keep classical as the default until verifiers catch up.\n\nSources:\nhttps://www.rfc-editor.org/rfc/rfc9882.html\nhttps://www.rfc-editor.org/rfc/rfc9936.html",
+                "markdown": "**Blocked on protocol/peer.** CMS/S-MIME/PDF signatures: ML-DSA (RFC 9882) and ML-KEM (RFC 9936) are specified for CMS, but the verifiers (mail clients, PDF readers, timestamping services) mostly don't accept them yet. Add ML-DSA as an opt-in, keep classical as the default until verifiers catch up.\n\nSources:\n- <https://www.rfc-editor.org/rfc/rfc9882.html>\n- <https://www.rfc-editor.org/rfc/rfc9936.html>"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "blocked_protocol"
+                ],
+                "migration_class": "blocked_protocol",
+                "precision": "low"
+              }
+            },
+            {
+              "id": "pqc/spec-depends",
+              "name": "SpecDepends",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: needs review (protocol unclear) (spec-depends)"
+              },
+              "fullDescription": {
+                "text": "Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is."
+              },
+              "help": {
+                "text": "Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is.\n\nSources:\nhttps://www.rfc-editor.org/info/rfc9881\nhttps://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/\nhttps://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173",
+                "markdown": "**Needs review (protocol unclear).** Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is.\n\nSources:\n- <https://www.rfc-editor.org/info/rfc9881>\n- <https://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/>\n- <https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173>"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "needs_review"
+                ],
+                "migration_class": "needs_review",
+                "precision": "low"
+              }
+            },
+            {
+              "id": "pqc/no-protocol-evidence",
+              "name": "NoProtocolEvidence",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: needs review (protocol unclear) (no-protocol-evidence)"
+              },
+              "fullDescription": {
+                "text": "Nothing around this code names a protocol or standard. If only this project creates and checks these keys/ciphertexts, switch to ML-DSA/ML-KEM (cryptography>=48) yourself; if another party or a spec (including non-IETF specs) decides the algorithm, it is blocked on them."
+              },
+              "help": {
+                "text": "Nothing around this code names a protocol or standard. If only this project creates and checks these keys/ciphertexts, switch to ML-DSA/ML-KEM (cryptography>=48) yourself; if another party or a spec (including non-IETF specs) decides the algorithm, it is blocked on them.",
+                "markdown": "**Needs review (protocol unclear).** Nothing around this code names a protocol or standard. If only this project creates and checks these keys/ciphertexts, switch to ML-DSA/ML-KEM (cryptography>=48) yourself; if another party or a spec (including non-IETF specs) decides the algorithm, it is blocked on them."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "needs_review"
+                ],
+                "migration_class": "needs_review",
+                "precision": "low"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/saltstack/salt/blob/e1670d300d2f121ffe65eb6e862a489d19a33924/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "X25519 encrypt via b.encrypt(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/nacl.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 343,
+                  "startColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f23b408c2f8091dc3d7095f3"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "operation": "encrypt",
+            "severity": 9,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "PyNaCl",
+            "function": "sealedbox_encrypt",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY encrypt via self.key.encrypt(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/crypt.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 445,
+                  "startColumn": 20,
+                  "endLine": 452
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f46a5d39499c7fe3167127ca"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "encrypt",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "encrypt",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA decrypt via key.decrypt(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/crypt.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 640,
+                  "startColumn": 16,
+                  "endLine": 643
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "41785e3509177251697cb2e5"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "decrypt",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "pwdata_decrypt",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "X25519 decrypt via b.decrypt(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/nacl.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 367,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3a0d187b7871e8d93aede367"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "operation": "decrypt",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "PyNaCl",
+            "function": "sealedbox_decrypt",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA keygen via cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/crypt.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 212,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "47e7175630f501e2346207fc"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "gen_keys",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA keygen via cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/crypt.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 257,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "34d06b20a7ad5d77bce3b142"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "write_keys",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY decrypt via self.key.decrypt(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/crypt.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 384,
+                  "startColumn": 20,
+                  "endLine": 391
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6dff6b2c56f3b53e34fd63ef"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "decrypt",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "decrypt",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/crypt.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 639,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "ae1d1f63cfc1e767bc1f5d66"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "pwdata_decrypt",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA sign via priv.sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/asymmetric.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 225,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "af7d842856f2d7ede7b0530f"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "_sign_ec",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA sign via priv.sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/asymmetric.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 229,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "07f403f599a9a0c75ba40355"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "_sign_ed25519",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA sign via priv.sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/asymmetric.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 233,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9eb3cb8f5ea9ac7c0c9e2d65"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "_sign_ed448",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "X25519 keygen via nacl.public.PrivateKey.generate: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/nacl.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 142,
+                  "startColumn": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "1dfbb771b02fa57e00817d08"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "PyNaCl",
+            "function": "keygen",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "X25519 load via nacl.public.PrivateKey: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/nacl.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 159,
+                  "startColumn": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "8c7381ad54a49503fea0dc2f"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "PyNaCl",
+            "function": "keygen",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "X25519 keygen via nacl.public.PrivateKey.generate: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/nacl.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 164,
+                  "startColumn": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "19c1a6e5d0b1faf1dd9f65fc"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "PyNaCl",
+            "function": "keygen",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "X25519 load via nacl.public.PublicKey: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/nacl.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 341,
+                  "startColumn": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6dea04ec280a626d5cd7938c"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "PyNaCl",
+            "function": "sealedbox_encrypt",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "X25519 load via nacl.public.PrivateKey: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/nacl.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 365,
+                  "startColumn": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5d81974ca28b1da876b7bd10"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "PyNaCl",
+            "function": "sealedbox_decrypt",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "RSA keygen via cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 845,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "fc51e7bc962dd8c5d734c21f"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "generate_rsa_privkey",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA keygen via cryptography.hazmat.primitives.asymmetric.ec.generate_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 854,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7a47d867d5128e5a463bbc0b"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "generate_ec_privkey",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/crypt.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 346,
+                  "startColumn": 24
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "cd799858f17540eb448ff513"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via self.key.sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/crypt.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 373,
+                  "startColumn": 20,
+                  "endLine": 375
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e6d5d10167f5918ba9d887a3"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_public_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/crypt.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 424,
+                  "startColumn": 24
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "49545fb286642ee4e5dcb67d"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/crypt.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 517,
+                  "startColumn": 20,
+                  "endLine": 520
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f265739e6282b8c40337cc7a"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_public_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/crypt.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 530,
+                  "startColumn": 24
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3f7c2a80f4a0f5b78e82d071"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "__init__",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via OpenSSL.crypto.load_privatekey: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 410,
+                  "startColumn": 27,
+                  "endLine": 412
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5bb8f6894d755bad55db871c"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "maybe_fix_ssl_version",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 635,
+                  "startColumn": 30,
+                  "endLine": 637
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "01d20a0adad0b19e31655ac3"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "validate",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via builder.sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 676,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e917dd44184e780186891619"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "validate",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via OpenSSL.crypto.load_privatekey: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 904,
+                  "startColumn": 23,
+                  "endLine": 906
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f9cbb0fc1bc017dbe85549c6"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_ca",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY keygen via key.generate_key(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 921,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "15c7880e508839b779c1ce74"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_ca",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via ca.sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 972,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6879095c546920bc48725d9c"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_ca",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 981,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e6dd97f3cf68b231c910d6c7"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "create_ca",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via x509.CertificateBuilder().subject_name(old_ca.subject).is....sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 994,
+                  "startColumn": 13,
+                  "endLine": 1016
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e3f40a2e69f9bc0480761d28"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "create_ca",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via old_ca.public_key(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 997,
+                  "startColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3ba61f0e01beb4e42e8dc1b7"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "create_ca",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY keygen via key.generate_key(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1321,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9e9d242980fbeaa24194710a"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_csr",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via req.sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1394,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f4a2e096b046646eb063503c"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_csr",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY keygen via key.generate_key(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1512,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "26e889db88f89d2dee349a84"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_self_signed_cert",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via cert.sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1534,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "cee8febfc82431debfd5f093"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_self_signed_cert",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via OpenSSL.crypto.load_privatekey: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1720,
+                  "startColumn": 22,
+                  "endLine": 1722
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c7af23fbcefd9fbcb30bb1d2"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_ca_signed_cert",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via cert.sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1792,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "24e5ff1b0ee37c69e9b0a9fe"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_ca_signed_cert",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via OpenSSL.crypto.load_privatekey: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1869,
+                  "startColumn": 19,
+                  "endLine": 1871
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7f8388a34bfaa51a7235a7fd"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_pkcs12",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via OpenSSL.crypto.load_privatekey: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2058,
+                  "startColumn": 22,
+                  "endLine": 2060
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9328dffcb30602ce23e25c47"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_empty_crl",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2073,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "2da250762524f1d4edd7fd33"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "create_empty_crl",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via builder.sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2084,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7c07cf322531a6155383ac41"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "create_empty_crl",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via crl.export(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2088,
+                  "startColumn": 20,
+                  "endLine": 2092
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a51b508fc59517c9aa6a0551"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "create_empty_crl",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via OpenSSL.crypto.load_privatekey: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2174,
+                  "startColumn": 22,
+                  "endLine": 2176
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "2da3fc26a3dabd05c4eebd4c"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "revoke_cert",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2233,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7d0282e2f43c13190f6aa602"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "revoke_cert",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via builder.sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2260,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "0e34b45405674d2c941ff03c"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "revoke_cert",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via crl.export(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/tls.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2282,
+                  "startColumn": 20,
+                  "endLine": 2284
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "36bbeb20da3184f716a7e29b"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyOpenSSL",
+            "function": "revoke_cert",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via priv.sign(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/asymmetric.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 214,
+                  "startColumn": 12,
+                  "endLine": 218
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d5280b0773d45802dfd4a1a7"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "_sign_rsa",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via csr.public_key(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 385,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "b8222ee2551dadd08424ad36"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "build_crt",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via signing_cert.public_key(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 395,
+                  "startColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "93eae0fd58fd1763615206e3"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "build_crt",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via signing_cert.public_key(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 506,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3ec57155b1a7270c885726b5"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "build_crl",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via current.public_key(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 710,
+                  "startColumn": 63
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "657ea76c033138bdb6dd5b67"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "_compare_cert",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via signing_cert.public_key(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 713,
+                  "startColumn": 55
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "ead5030733e1fe41fcf5c097"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "_compare_cert",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Ed25519 keygen via cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 861,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "30ec9f02f313cceaf0fdae00"
+          },
+          "properties": {
+            "algorithm": "Ed25519",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "generate_ed25519_privkey",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Ed448 keygen via cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.generate: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 868,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e8b0e935a4262552b003d074"
+          },
+          "properties": {
+            "algorithm": "Ed448",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "generate_ed448_privkey",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1040,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9ef8d914a679d640a34ebab8"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "load_privkey",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.pkcs12.load_pkcs12: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1058,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "00eb54ff4cc3a5e60445b609"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "load_privkey",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_der_private_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1077,
+                  "startColumn": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "fc85d6917f87737aecef0b33"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "load_privkey",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_public_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1125,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3a9f26c27f6dc153a2e6bd36"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "load_pubkey",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-system-ca",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_der_public_key: change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, and issues these certificates for its own components. Issue ML-DSA-65 certificates with cryptography>=49 once every component that verifies them runs a TLS/X.509 stack that accepts ML-DSA (RFC 9881; OpenSSL>=3.5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1134,
+                  "startColumn": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7e60a8b158960c9a0171c304"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "load_pubkey",
+            "migration_class": "change_code",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via self.key.verify(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify, encrypt+decrypt), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/crypt.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 465,
+                  "startColumn": 13,
+                  "endLine": 470
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "ec68f00cfde0e9a39fff015d"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "_verify",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via pub.verify(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/asymmetric.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 243,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "fe4fe55a91822c71143d4d3c"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "_verify_rsa",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via pub.verify(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/asymmetric.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 250,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "6ee15c95b7826604fa034f8f"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "_verify_ec",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via pub.verify(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/asymmetric.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 254,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "95e9167bf3ece6360202df27"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "_verify_ed25519",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/own-protocol",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via pub.verify(): change your code. This project ships 14 programs of its own (salt, salt-api, salt-call, ...) and no wire-format schema, this file both creates and checks these signatures/ciphertexts (sign+verify), and nothing names an outside protocol: you control both ends. Move to ML-DSA-65 / hybrid X25519+ML-KEM-768 (cryptography>=48) behind a version flag so old and new components can talk during the rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/asymmetric.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 258,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "84e5e61f3eafbfb2559c0bb7"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "_verify_ed448",
+            "migration_class": "change_code",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY encrypt via gpg.encrypt(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1683,
+                  "startColumn": 18,
+                  "endLine": 1690
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f2065f72a8357653f75acae7"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "encrypt",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "encrypt",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY encrypt via gpg.encrypt_file(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1693,
+                  "startColumn": 22,
+                  "endLine": 1700
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "fadedfd663543f11dc30515e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "encrypt",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "encrypt",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/ssh-kex-via-lib",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "ANY key_exchange via ssh.connect(): upgrade a library. Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/scp_mod.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a10e7c4a0bc4a019b0391741"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "key_exchange",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "high",
+            "library": "paramiko",
+            "function": "_prepare_connection",
+            "migration_class": "upgrade_library",
+            "protocol": "ssh",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY encrypt via gpg.encrypt(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/smtp.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "49f46f91c02c3d589420f067"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "encrypt",
+            "severity": 8,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "send",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY decrypt via gpg.decrypt(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1788,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d04a3dcc297973e4b7eb73d8"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "decrypt",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "decrypt",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY decrypt via gpg.decrypt_file(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1792,
+                  "startColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "83198037ac2e5ba5ad1ef1b2"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "decrypt",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "decrypt",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY decrypt via gpg.decrypt_file(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1794,
+                  "startColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d60e2d1bc20bb2f8f3e8545e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "decrypt",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "decrypt",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via libcrypto.PEM_read_bio_RSAPrivateKey(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/rsax931.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 193,
+                  "startColumn": 16,
+                  "endLine": 195
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "798e27aa1e95c86e973ebad1"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "__init__",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "RSA sign via libcrypto.RSA_private_encrypt(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/rsax931.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 216,
+                  "startColumn": 16,
+                  "endLine": 218
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "767365a36bc18988d9df72e8"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "sign",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "RSA load via libcrypto.PEM_read_bio_RSA_PUBKEY(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/rsax931.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 239,
+                  "startColumn": 16,
+                  "endLine": 241
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "4fad2b5ba745acbc8024f97f"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "__init__",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via debsign (via subprocess): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/debuild_pkgbuild.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 828,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5146187a16b31e7fabcc3258"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "debsign",
+            "function": "make_repo",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY keygen via gpg.gen_key(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 617,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "50058879403cec36914d3e70"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "create_key",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via gpg.import_keys_file(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 898,
+                  "startColumn": 37
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7cf9c38fecc3e9547020e41e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "_import",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via gpg.import_keys(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 906,
+                  "startColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5db550f814bd1921648fe5c2"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "_import",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via gpg.recv_keys(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1158,
+                  "startColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c8daeda5612678c4c8ec43aa"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "receive_keys",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via gpg.sign(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1384,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "021f483f45fa4e7e2e013097"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "sign",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via gpg.sign_file(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1387,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "029b275138451a78359f213a"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "sign",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "RSA verify via libcrypto.RSA_public_decrypt(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/rsax931.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 263,
+                  "startColumn": 16,
+                  "endLine": 265
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "b873c079182ef42dd62b2254"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "verify",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "verify",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via gpg.verify(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1498,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "8289cf1cdd394d9774a4be5d"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "verify",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via gpg.verify_file(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1504,
+                  "startColumn": 28
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9f9ae618f81556e93b664682"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "verify",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/openpgp-tool",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "ANY verify via gpg.verify_file(): upgrade a library. The signature type is the signer's OpenPGP key. RFC 9980 (2026) adds ML-DSA/ML-KEM composites to OpenPGP; switch when the GnuPG/OpenPGP tool in use ships them and the signer has a PQ key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/gpg.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1507,
+                  "startColumn": 28
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d203bc1338e6c2294193d710"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "python-gnupg",
+            "function": "verify",
+            "migration_class": "upgrade_library",
+            "protocol": "openpgp",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-pq-spec-only",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.pkcs12.load_pkcs12: blocked on protocol/peer. CMS/S-MIME/PDF signatures: ML-DSA (RFC 9882) and ML-KEM (RFC 9936) are specified for CMS, but the verifiers (mail clients, PDF readers, timestamping services) mostly don't accept them yet. Add ML-DSA as an opt-in, keep classical as the default until verifiers catch up."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1302,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9f6325ccbe97f6159069328d"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "load_cert",
+            "migration_class": "blocked_protocol",
+            "protocol": "cms",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via builder.sign(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it; package cites it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/x509_v2.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 735,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f202fc5f935520004f5f52e2"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "_create_certificate_local",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via builder.sign(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it; package cites it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/x509_v2.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1086,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "84d3af9b47f4b67641205394"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "create_crl",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via builder.sign(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it; package cites it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/x509_v2.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1220,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9d9217ef213225d051b07677"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "create_csr",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY load via x509util.load_cert(key, passphrase=passphrase).public_key(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it; package cites it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/x509_v2.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1642,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "1912bba4e2d78c3b04e1342e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "get_public_key",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY load via x509util.load_csr(key).public_key(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it; package cites it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/x509_v2.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1665,
+                  "startColumn": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "ce6e1cafbf868ad6932666ba"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "get_public_key",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cert.public_key(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it; package cites it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/x509_v2.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1730,
+                  "startColumn": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "76c4b9211392ae5b878873de"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "read_certificate",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cert.public_key(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it; package cites it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/x509_v2.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1741,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "13e97478ef8f188321bd71fa"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "read_certificate",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY load via csr.public_key(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it; package cites it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/x509_v2.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1880,
+                  "startColumn": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f2af9cc87d95a35b64e085e2"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "read_csr",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY load via csr.public_key(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it; package cites it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/x509_v2.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1883,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7f0d0b8ce93d7e00e66fc27d"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "read_csr",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY load via csr.public_key(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it; package cites it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/modules/x509_v2.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1889,
+                  "startColumn": 56
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c60acaa07c8b3d33157d81d4"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "read_csr",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY load via current.public_key(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/states/x509_v2.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1056,
+                  "startColumn": 41
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d72b390855394afd131cfcb1"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "csr_managed",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/no-protocol-evidence",
+          "ruleIndex": 7,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_ssh_private_key: needs review (protocol unclear). Nothing around this code names a protocol or standard. If only this project creates and checks these keys/ciphertexts, switch to ML-DSA/ML-KEM (cryptography>=48) yourself; if another party or a spec (including non-IETF specs) decides the algorithm, it is blocked on them. Why unsure: no protocol evidence. Best guess: change your code. Question for you: Do you control every program that checks or produces these keys and signatures, or does an outside party (a service, a device, a peer, a spec) decide the algorithm?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/sshpki.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 719,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "29d77383d219201f54fe4f2e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "load_privkey",
+            "migration_class": "needs_review",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/no-protocol-evidence",
+          "ruleIndex": 7,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_ssh_public_key: needs review (protocol unclear). Nothing around this code names a protocol or standard. If only this project creates and checks these keys/ciphertexts, switch to ML-DSA/ML-KEM (cryptography>=48) yourself; if another party or a spec (including non-IETF specs) decides the algorithm, it is blocked on them. Why unsure: no protocol evidence. Best guess: change your code. Question for you: Do you control every program that checks or produces these keys and signatures, or does an outside party (a service, a device, a peer, a spec) decide the algorithm?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/sshpki.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 761,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "8fa2ca5a74f18e238ab20bc1"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "load_pubkey",
+            "migration_class": "needs_review",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY verify via pubkey.verify(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1425,
+                  "startColumn": 17,
+                  "endLine": 1432
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "790a44c62782725350b8975b"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "verify_signature",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY verify via pubkey.verify(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1434,
+                  "startColumn": 17,
+                  "endLine": 1439
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "bb2a62f38e1e4e36a17faa0b"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "verify_signature",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY verify via pubkey.verify(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1445,
+                  "startColumn": 13,
+                  "endLine": 1449
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "2c582f0e66a32dc6d0dc5fa3"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "verify_signature",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "ANY verify via pubkey.verify(): needs review (protocol unclear). Certificates: ML-DSA certificates are standardized (RFC 9881) and cryptography>=49 can issue them, but every verifier must accept them. Fine for a private PKI you control both ends of; blocked for certs that browsers or public clients verify. Review by hand which one this is. Why unsure: path; names it. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "salt/utils/x509.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1455,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "1de37e5b6e7396405940ca33"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "verify_signature",
+            "migration_class": "needs_review",
+            "protocol": "x509",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": [
+            {
+              "level": "warning",
+              "message": {
+                "text": "Could not parse templates/module/salt/modules/{{module_name}}.py: SyntaxError: invalid syntax ({{module_name}}.py, line 21)"
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "Could not parse templates/state/salt/states/{{module_name}}.py: SyntaxError: invalid syntax ({{module_name}}.py, line 22)"
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 1049
+      }
+    }
+  ]
+}

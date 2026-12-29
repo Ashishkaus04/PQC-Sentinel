@@ -1,0 +1,299 @@
+{
+  "tool": {
+    "name": "pqc-sentinel",
+    "version": "0.1.4"
+  },
+  "rules_checked_on": "2026-12-07",
+  "root": "urllib3",
+  "paths": [
+    "."
+  ],
+  "files_scanned": 43,
+  "summary": {
+    "findings": 6,
+    "files_with_findings": 2,
+    "by_class": {
+      "change_code": 1,
+      "upgrade_library": 0,
+      "blocked_protocol": 0,
+      "needs_review": 5,
+      "already_hybrid": 0
+    },
+    "by_algorithm": {
+      "ANY": 6
+    },
+    "new_vs_baseline": null,
+    "hidden_below_min_confidence": 0,
+    "min_confidence": "low",
+    "classifier": "rules",
+    "llm_fallbacks_to_rules": null
+  },
+  "findings": [
+    {
+      "fingerprint": "35dd1c60978ef7a1f9d27ca8",
+      "file": "dummyserver/socketserver.py",
+      "line": 182,
+      "end_line": 184,
+      "column": 18,
+      "algorithm": "ANY",
+      "operation": "load",
+      "category": "key_loading",
+      "severity": 6,
+      "confidence": "high",
+      "evidence": [],
+      "library": "pyca/cryptography",
+      "qualified_call": "cryptography.hazmat.primitives.serialization.load_pem_private_key",
+      "function": "encrypt_key_pem",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "",
+      "in_baseline": false,
+      "migration_class": "change_code",
+      "migration_rule": "test-helper",
+      "remediation": "Test or dummy helper: the project controls both ends, so it can use ML-DSA/ML-KEM (cryptography>=48) here as soon as the code it tests supports them.",
+      "remediation_ready": true,
+      "classification_confidence": "medium",
+      "contexts": [
+        "test_helper",
+        "interop"
+      ],
+      "sources": [
+        "https://cryptography.io/en/latest/changelog/",
+        "https://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/"
+      ],
+      "protocol": "",
+      "protocol_evidence": [
+        "cites uncatalogued RFC 2606"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "70a34f65ad234e75c2fe00a5",
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "line": 517,
+      "end_line": 517,
+      "column": 38,
+      "algorithm": "ANY",
+      "operation": "load",
+      "category": "key_loading",
+      "severity": 6,
+      "confidence": "high",
+      "evidence": [],
+      "library": "pyca/cryptography",
+      "qualified_call": "cryptography.hazmat.primitives.serialization.load_pem_private_key",
+      "function": "load_cert_chain",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "",
+      "in_baseline": false,
+      "migration_class": "needs_review",
+      "migration_rule": "spec-depends",
+      "remediation": "TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand.",
+      "remediation_ready": false,
+      "classification_confidence": "low",
+      "contexts": [
+        "spec:tls"
+      ],
+      "sources": [
+        "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/",
+        "https://postquantum.com/security-pqc/openssl-3-5-pqc-default/",
+        "https://docs.python.org/3.15/library/ssl.html",
+        "https://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/",
+        "https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173"
+      ],
+      "protocol": "tls",
+      "protocol_evidence": [
+        "cites RFC 6066",
+        "names it"
+      ],
+      "best_guess": "change_code",
+      "question": "Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "14ddb16cbf48f74604ac1917",
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "line": 523,
+      "end_line": 523,
+      "column": 38,
+      "algorithm": "ANY",
+      "operation": "load",
+      "category": "key_loading",
+      "severity": 6,
+      "confidence": "high",
+      "evidence": [],
+      "library": "pyca/cryptography",
+      "qualified_call": "cryptography.hazmat.primitives.serialization.load_pem_private_key",
+      "function": "load_cert_chain",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "",
+      "in_baseline": false,
+      "migration_class": "needs_review",
+      "migration_rule": "spec-depends",
+      "remediation": "TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand.",
+      "remediation_ready": false,
+      "classification_confidence": "low",
+      "contexts": [
+        "spec:tls"
+      ],
+      "sources": [
+        "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/",
+        "https://postquantum.com/security-pqc/openssl-3-5-pqc-default/",
+        "https://docs.python.org/3.15/library/ssl.html",
+        "https://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/",
+        "https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173"
+      ],
+      "protocol": "tls",
+      "protocol_evidence": [
+        "cites RFC 6066",
+        "names it"
+      ],
+      "best_guess": "change_code",
+      "question": "Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "5e4b9fa8c067d1f6f754fbc6",
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "line": 526,
+      "end_line": 526,
+      "column": 20,
+      "algorithm": "ANY",
+      "operation": "load",
+      "category": "key_loading",
+      "severity": 6,
+      "confidence": "high",
+      "evidence": [],
+      "library": "pyOpenSSL",
+      "qualified_call": "self._ctx.use_privatekey()",
+      "function": "load_cert_chain",
+      "variable": "self._ctx",
+      "status": "vulnerable",
+      "context_note": "",
+      "in_baseline": false,
+      "migration_class": "needs_review",
+      "migration_rule": "spec-depends",
+      "remediation": "TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand.",
+      "remediation_ready": false,
+      "classification_confidence": "low",
+      "contexts": [
+        "spec:tls"
+      ],
+      "sources": [
+        "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/",
+        "https://postquantum.com/security-pqc/openssl-3-5-pqc-default/",
+        "https://docs.python.org/3.15/library/ssl.html",
+        "https://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/",
+        "https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173"
+      ],
+      "protocol": "tls",
+      "protocol_evidence": [
+        "cites RFC 6066",
+        "names it"
+      ],
+      "best_guess": "change_code",
+      "question": "Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "1dff12df767d28fcde00d839",
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "line": 529,
+      "end_line": 529,
+      "column": 20,
+      "algorithm": "ANY",
+      "operation": "load",
+      "category": "key_loading",
+      "severity": 6,
+      "confidence": "high",
+      "evidence": [],
+      "library": "pyOpenSSL",
+      "qualified_call": "self._ctx.use_privatekey_file()",
+      "function": "load_cert_chain",
+      "variable": "self._ctx",
+      "status": "vulnerable",
+      "context_note": "",
+      "in_baseline": false,
+      "migration_class": "needs_review",
+      "migration_rule": "spec-depends",
+      "remediation": "TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand.",
+      "remediation_ready": false,
+      "classification_confidence": "low",
+      "contexts": [
+        "spec:tls"
+      ],
+      "sources": [
+        "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/",
+        "https://postquantum.com/security-pqc/openssl-3-5-pqc-default/",
+        "https://docs.python.org/3.15/library/ssl.html",
+        "https://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/",
+        "https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173"
+      ],
+      "protocol": "tls",
+      "protocol_evidence": [
+        "cites RFC 6066",
+        "names it"
+      ],
+      "best_guess": "change_code",
+      "question": "Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "0f644581921ac7f3d6fe7828",
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "line": 531,
+      "end_line": 531,
+      "column": 16,
+      "algorithm": "ANY",
+      "operation": "load",
+      "category": "key_loading",
+      "severity": 6,
+      "confidence": "high",
+      "evidence": [],
+      "library": "pyOpenSSL",
+      "qualified_call": "self._ctx.use_privatekey_file()",
+      "function": "load_cert_chain",
+      "variable": "self._ctx",
+      "status": "vulnerable",
+      "context_note": "",
+      "in_baseline": false,
+      "migration_class": "needs_review",
+      "migration_rule": "spec-depends",
+      "remediation": "TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand.",
+      "remediation_ready": false,
+      "classification_confidence": "low",
+      "contexts": [
+        "spec:tls"
+      ],
+      "sources": [
+        "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/",
+        "https://postquantum.com/security-pqc/openssl-3-5-pqc-default/",
+        "https://docs.python.org/3.15/library/ssl.html",
+        "https://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/",
+        "https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173"
+      ],
+      "protocol": "tls",
+      "protocol_evidence": [
+        "cites RFC 6066",
+        "names it"
+      ],
+      "best_guess": "change_code",
+      "question": "Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    }
+  ],
+  "errors": [],
+  "source": {
+    "repository": "https://github.com/urllib3/urllib3",
+    "commit": "90afd7d87cb348c16094cc24493971324be928a0"
+  }
+}

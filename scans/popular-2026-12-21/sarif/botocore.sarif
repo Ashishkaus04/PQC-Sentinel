@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/kms-with-pq",
+              "name": "KmsWithPq",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (kms-with-pq)"
+              },
+              "fullDescription": {
+                "text": "The cloud KMS offers ML-DSA keys (AWS KMS, Google Cloud KMS). Create an ML-DSA key and handle its key spec in this signer."
+              },
+              "help": {
+                "text": "The cloud KMS offers ML-DSA keys (AWS KMS, Google Cloud KMS). Create an ML-DSA key and handle its key spec in this signer.\n\nSources:\nhttps://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures\nhttps://cloud.google.com/blog/products/identity-security/future-proofing-data-integrity-quantum-safe-digital-signatures-in-cloud-kms\nhttps://developer.hashicorp.com/vault/api-docs/secret/transit",
+                "markdown": "**Upgrade a library.** The cloud KMS offers ML-DSA keys (AWS KMS, Google Cloud KMS). Create an ML-DSA key and handle its key spec in this signer.\n\nSources:\n- <https://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures>\n- <https://cloud.google.com/blog/products/identity-security/future-proofing-data-integrity-quantum-safe-digital-signatures-in-cloud-kms>\n- <https://developer.hashicorp.com/vault/api-docs/secret/transit>"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "medium",
+                "security-severity": "7.0"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/boto/botocore/blob/3f4323cf9a96bfd70417325eb910f59b4bcbd3e7/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/kms-with-pq",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA sign via private_key.sign(): upgrade a library. The cloud KMS offers ML-DSA keys (AWS KMS, Google Cloud KMS). Create an ML-DSA key and handle its key spec in this signer."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "botocore/credentials.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2562,
+                  "startColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "e174283d095c4817e00a238f"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "awscrt",
+            "function": "_build_dpop_header",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/kms-with-pq",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA load via awscrt.crypto.EC.new_key_from_der_data: upgrade a library. The cloud KMS offers ML-DSA keys (AWS KMS, Google Cloud KMS). Create an ML-DSA key and handle its key spec in this signer."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "botocore/credentials.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2750,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "81c7ebce0137eebe8cdfc1b7"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "awscrt",
+            "function": "_load_private_key",
+            "migration_class": "upgrade_library",
+            "protocol": "",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/kms-with-pq",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA sign via awscrt.auth.AwsSigningConfig: upgrade a library. The cloud KMS offers ML-DSA keys (AWS KMS, Google Cloud KMS). Create an ML-DSA key and handle its key spec in this signer."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "botocore/crt/auth.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 288,
+                  "startColumn": 26,
+                  "endLine": 301
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c1a6559db97b898c63a7616b"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "sign",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "awscrt",
+            "function": "add_auth",
+            "migration_class": "upgrade_library",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 79
+      }
+    }
+  ]
+}

@@ -1,0 +1,984 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/spec-no-pq",
+              "name": "SpecNoPq",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: blocked on protocol/peer (spec-no-pq)"
+              },
+              "fullDescription": {
+                "text": "DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+              },
+              "help": {
+                "text": "DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in.",
+                "markdown": "**Blocked on protocol/peer.** DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "blocked_protocol"
+                ],
+                "migration_class": "blocked_protocol",
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "pqc/spec-conflict",
+              "name": "SpecConflict",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: needs review (protocol unclear) (spec-conflict)"
+              },
+              "fullDescription": {
+                "text": "The code cites two protocol families with different answers (jose and dnssec). Review by hand which one this finding belongs to."
+              },
+              "help": {
+                "text": "The code cites two protocol families with different answers (jose and dnssec). Review by hand which one this finding belongs to.",
+                "markdown": "**Needs review (protocol unclear).** The code cites two protocol families with different answers (jose and dnssec). Review by hand which one this finding belongs to."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "needs_review"
+                ],
+                "migration_class": "needs_review",
+                "precision": "low"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/rthalley/dnspython/blob/8b9dc46a0e2c9ec6113694a454d03eb259220778/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ECDSA load via ec.EllipticCurvePublicNumbers(curve=cls.curve, x=int.from....public_key(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/ecdsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 17,
+                  "endLine": 57
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f8c69956592ed1c61273545c"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_dnskey",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ECDSA keygen via cryptography.hazmat.primitives.asymmetric.ec.generate_private_key: blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/ecdsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 17,
+                  "endLine": 98
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "de29dc2d4cd251070c4e12c2"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "generate",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA load via rsa.RSAPublicNumbers(int.from_bytes(rsa_e, 'big'), int.fr....public_key(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 17,
+                  "endLine": 63
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "769731633743d45cc020e701"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_dnskey",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA keygen via cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key: blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 17,
+                  "endLine": 94
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "a4ec3097d0d7d68b5cbb1aab"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "generate",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "RSA load via private_key_numbers.private_key(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/serialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 542,
+                  "startColumn": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "1ef1bd25af2f0a21242f8bff"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_bind_bytes",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ECDSA load via private_key_numbers.private_key(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/serialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 556,
+                  "startColumn": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "18b3859db8beccbc6d8a71a2"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "load",
+            "severity": 7,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_bind_bytes",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via signing_key.sign(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 579,
+                  "startColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "283ebc68d6d4800dac13ace3"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "_sign",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_public_key: blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/cryptography.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "bcb5c850741f4e0b34921250"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_pem",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_pem_private_key: blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/cryptography.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "271148a164a1b6634f92cab5"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_pem",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "DSA load via dsa.DSAPublicNumbers(int.from_bytes(dsa_y, 'big'), dsa.DS....public_key(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/dsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 17,
+                  "endLine": 74
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "ac8ef50d8dac8e1342f7aaa1"
+          },
+          "properties": {
+            "algorithm": "DSA",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_dnskey",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via self.key.sign(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/dsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "fecc9d0214c2182a3f0d31e0"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "DSA keygen via cryptography.hazmat.primitives.asymmetric.dsa.generate_private_key: blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/dsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "02b8cc60e12c2ccf9f80b8b6"
+          },
+          "properties": {
+            "algorithm": "DSA",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "generate",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via self.key.sign(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/ecdsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "fe038dead1478de2de387345"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via self.key.sign(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/eddsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "713eb073c3fcc1da9d55a5d7"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY sign via self.key.sign(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 21,
+                  "endLine": 82
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d2dc0854385259f164e88d17"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "sign",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Ed25519 load via cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.from_private_bytes: blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/serialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 562,
+                  "startColumn": 31,
+                  "endLine": 564
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "2c3a4e08b2e7b8ceba0ac8d5"
+          },
+          "properties": {
+            "algorithm": "Ed25519",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_bind_bytes",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Ed448 load via cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.from_private_bytes: blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/serialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 570,
+                  "startColumn": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "9826e12782d23f3943bc79f3"
+          },
+          "properties": {
+            "algorithm": "Ed448",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "from_bind_bytes",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY verify via self.key.verify(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/dsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "0c3c72a06306572c89322fb0"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY verify via self.key.verify(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/ecdsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f15c94ad951bdfde62d9abf1"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY verify via self.key.verify(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/eddsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "145d3b6162a2c187e07e4028"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-no-pq",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ANY verify via self.key.verify(): blocked on protocol/peer. DNSSEC: the zone owner picks the algorithm and every validator must support it, so classical algorithms stay. PQ DNSSEC algorithms are drafts only; keep any ML-DSA support opt-in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/rsa.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f42c478ec96398f154c88ed6"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "verify",
+            "severity": 5,
+            "detection_confidence": "high",
+            "classification_confidence": "medium",
+            "library": "pyca/cryptography",
+            "function": "verify",
+            "migration_class": "blocked_protocol",
+            "protocol": "dnssec",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-conflict",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "ANY load via jwcrypto.jwk.JWK.from_json: needs review (protocol unclear). The code cites two protocol families with different answers (jose and dnssec). Review by hand which one this finding belongs to. Why unsure: uses jwcrypto; enclosing code names it; names it; also dnssec. Best guess: change your code. Question for you: This code cites both jose and dnssec. Which of the two does this call actually implement?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/serialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 296,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "8fc70e59b31a794e0a6e98aa"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "low",
+            "library": "jwcrypto",
+            "function": "from_jwk_text",
+            "migration_class": "needs_review",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-conflict",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "ANY load via jwcrypto.jwk.JWK.from_pyca: needs review (protocol unclear). The code cites two protocol families with different answers (jose and dnssec). Review by hand which one this finding belongs to. Why unsure: uses jwcrypto; enclosing code names it; names it; also dnssec. Best guess: change your code. Question for you: This code cites both jose and dnssec. Which of the two does this call actually implement?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/serialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 377,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5e7eb6d00c0cdc83410c4c10"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "low",
+            "library": "jwcrypto",
+            "function": "to_jwk_text",
+            "migration_class": "needs_review",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-conflict",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "ANY load via jwcrypto.jwk.JWK.from_pyca: needs review (protocol unclear). The code cites two protocol families with different answers (jose and dnssec). Review by hand which one this finding belongs to. Why unsure: uses jwcrypto; enclosing code names it; names it; also dnssec. Best guess: change your code. Question for you: This code cites both jose and dnssec. Which of the two does this call actually implement?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dns/dnssecalgs/serialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 382,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7c4a5bc9f944f66f421a24ba"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "low",
+            "classification_confidence": "low",
+            "library": "jwcrypto",
+            "function": "to_jwk_text",
+            "migration_class": "needs_review",
+            "protocol": "jose",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 193
+      }
+    }
+  ]
+}

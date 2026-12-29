@@ -1,0 +1,861 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQC Sentinel",
+          "semanticVersion": "0.1.4",
+          "version": "0.1.4",
+          "rules": [
+            {
+              "id": "pqc/protocol-lib",
+              "name": "ProtocolLib",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: upgrade a library (protocol-lib)"
+              },
+              "fullDescription": {
+                "text": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+              },
+              "help": {
+                "text": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project.",
+                "markdown": "**Upgrade a library.** The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "upgrade_library",
+                  "security"
+                ],
+                "migration_class": "upgrade_library",
+                "precision": "low",
+                "security-severity": "7.0"
+              }
+            },
+            {
+              "id": "pqc/spec-conflict",
+              "name": "SpecConflict",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: needs review (protocol unclear) (spec-conflict)"
+              },
+              "fullDescription": {
+                "text": "The code cites two protocol families with different answers (tls and ?). Review by hand which one this finding belongs to."
+              },
+              "help": {
+                "text": "The code cites two protocol families with different answers (tls and ?). Review by hand which one this finding belongs to.\n\nSources:\nhttps://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/\nhttps://postquantum.com/security-pqc/openssl-3-5-pqc-default/\nhttps://docs.python.org/3.15/library/ssl.html\nhttps://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/\nhttps://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173",
+                "markdown": "**Needs review (protocol unclear).** The code cites two protocol families with different answers (tls and ?). Review by hand which one this finding belongs to.\n\nSources:\n- <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>\n- <https://postquantum.com/security-pqc/openssl-3-5-pqc-default/>\n- <https://docs.python.org/3.15/library/ssl.html>\n- <https://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/>\n- <https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173>"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "needs_review"
+                ],
+                "migration_class": "needs_review",
+                "precision": "low"
+              }
+            },
+            {
+              "id": "pqc/spec-depends",
+              "name": "SpecDepends",
+              "shortDescription": {
+                "text": "Quantum-vulnerable crypto: needs review (protocol unclear) (spec-depends)"
+              },
+              "fullDescription": {
+                "text": "TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand."
+              },
+              "help": {
+                "text": "TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand.\n\nSources:\nhttps://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/\nhttps://postquantum.com/security-pqc/openssl-3-5-pqc-default/\nhttps://docs.python.org/3.15/library/ssl.html\nhttps://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/\nhttps://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173",
+                "markdown": "**Needs review (protocol unclear).** TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand.\n\nSources:\n- <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>\n- <https://postquantum.com/security-pqc/openssl-3-5-pqc-default/>\n- <https://docs.python.org/3.15/library/ssl.html>\n- <https://www.helpnetsecurity.com/2026/06/05/lets-encrypt-mcts-web-post-quantum-authentication/>\n- <https://community.letsencrypt.org/t/post-quantum-crypto-roadmap/245173>"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "needs_review"
+                ],
+                "migration_class": "needs_review",
+                "precision": "low"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "pqc-sentinel/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "https://github.com/pyca/pyopenssl/blob/edd41a01e7853958afe578df97198400fc13c80f/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "RSA keygen via _lib.RSA_generate_key_ex(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/crypto.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 383,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "28ac56bb08e3addfb324cdda"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "generate_key",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA keygen via self._lib.EC_KEY_new_by_curve_name(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/crypto.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 552,
+                  "startColumn": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "7d36345ce442b81ffd6e3bd1"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 7,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "_to_EC_KEY",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "DSA keygen via _lib.DSA_generate_parameters_ex(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/crypto.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 394,
+                  "startColumn": 19,
+                  "endLine": 396
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "ad81fa427477e9589c2b54cb"
+          },
+          "properties": {
+            "algorithm": "DSA",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "generate_key",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "DSA keygen via _lib.DSA_generate_key(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/crypto.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 399,
+                  "startColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "d2db889c5394c466e4caef0e"
+          },
+          "properties": {
+            "algorithm": "DSA",
+            "operation": "keygen",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "generate_key",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via _lib.X509_get_pubkey(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/crypto.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 886,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f84cc89244f0c01aef94b2e3"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "get_pubkey",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY sign via _lib.X509_sign(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/crypto.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 941,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "89aa8d21758c8441487c3c5e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "sign",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "sign",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via _lib.PEM_read_bio_PUBKEY(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/crypto.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1914,
+                  "startColumn": 20,
+                  "endLine": 1916
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "dfda03fb1f74fd724c9c284f"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "load_publickey",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via _lib.d2i_PUBKEY_bio(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/crypto.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1918,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "481132a42ff1f77fe0f6032e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "load_publickey",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via _lib.PEM_read_bio_PrivateKey(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/crypto.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1955,
+                  "startColumn": 20,
+                  "endLine": 1957
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "3585cdafd653a1ca98740347"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "load_privatekey",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/protocol-lib",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "ANY load via _lib.d2i_PrivateKey_bio(): upgrade a library. The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/crypto.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1960,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "72209552c7f7547dc320d14a"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "load_privatekey",
+            "migration_class": "upgrade_library",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-conflict",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "ECDH key_exchange via _lib.SSL_CTX_set_tmp_ecdh(): needs review (protocol unclear). The code cites two protocol families with different answers (tls and ?). Review by hand which one this finding belongs to. Why unsure: path; names it; also ?. Best guess: upgrade a library. Question for you: This code cites both tls and ?. Which of the two does this call actually implement?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/SSL.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1447,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "5a7629eb1636544ed9d2eb09"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "operation": "key_exchange",
+            "severity": 7,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "set_tmp_ecdh",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-conflict",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "ECDH key_exchange via _lib.SSL_CTX_set_tmp_ecdh(): needs review (protocol unclear). The code cites two protocol families with different answers (tls and ?). Review by hand which one this finding belongs to. Why unsure: path; names it; also ?. Best guess: upgrade a library. Question for you: This code cites both tls and ?. Which of the two does this call actually implement?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/SSL.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1461,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "bd28a2163dc2758aaa025cb2"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "operation": "key_exchange",
+            "severity": 7,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "set_tmp_ecdh",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-conflict",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "ANY load via _lib.SSL_CTX_use_PrivateKey_file(): needs review (protocol unclear). The code cites two protocol families with different answers (tls and ?). Review by hand which one this finding belongs to. Why unsure: path; names it; also ?. Best guess: upgrade a library. Question for you: This code cites both tls and ?. Which of the two does this call actually implement?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/SSL.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1228,
+                  "startColumn": 22,
+                  "endLine": 1230
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "37418a6b3e3623770d70754e"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "use_privatekey_file",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-conflict",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "ANY load via _lib.SSL_CTX_use_PrivateKey(): needs review (protocol unclear). The code cites two protocol families with different answers (tls and ?). Review by hand which one this finding belongs to. Why unsure: path; names it; also ?. Best guess: upgrade a library. Question for you: This code cites both tls and ?. Which of the two does this call actually implement?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/SSL.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1255,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "dcd369ebbe65001eb73a9db4"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "use_privatekey",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-conflict",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "DH key_exchange via _lib.PEM_read_bio_DHparams(): needs review (protocol unclear). The code cites two protocol families with different answers (tls and ?). Review by hand which one this finding belongs to. Why unsure: path; names it; also ?. Best guess: upgrade a library. Question for you: This code cites both tls and ?. Which of the two does this call actually implement?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/SSL.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1418,
+                  "startColumn": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "ac58638fcaf422ec248a2eec"
+          },
+          "properties": {
+            "algorithm": "DH",
+            "operation": "key_exchange",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "load_tmp_dh",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-conflict",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "DH key_exchange via _lib.SSL_CTX_set_tmp_dh(): needs review (protocol unclear). The code cites two protocol families with different answers (tls and ?). Review by hand which one this finding belongs to. Why unsure: path; names it; also ?. Best guess: upgrade a library. Question for you: This code cites both tls and ?. Which of the two does this call actually implement?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/SSL.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1420,
+                  "startColumn": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "f12068b5dda31417102bb5aa"
+          },
+          "properties": {
+            "algorithm": "DH",
+            "operation": "key_exchange",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "load_tmp_dh",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-conflict",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "ANY load via _lib.SSL_use_PrivateKey(): needs review (protocol unclear). The code cites two protocol families with different answers (tls and ?). Review by hand which one this finding belongs to. Why unsure: path; names it; also ?. Best guess: upgrade a library. Question for you: This code cites both tls and ?. Which of the two does this call actually implement?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/SSL.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2208,
+                  "startColumn": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "14d0abf7b1fd8d58cb7e6caa"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "use_privatekey",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_der_public_key: needs review (protocol unclear). TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand. Why unsure: imported by 1 file(s) implementing tls. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/crypto.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 283,
+                  "startColumn": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "c6d469a4338e852150f459ef"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "to_cryptography_key",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-depends",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "ANY load via cryptography.hazmat.primitives.serialization.load_der_private_key: needs review (protocol unclear). TLS authentication: the certificate's key type is decided by whoever issues and verifies it. Public WebPKI has no ML-DSA certs yet; a private PKI can move to ML-DSA certs (RFC 9881) only if every client accepts them. Review by hand. Why unsure: imported by 1 file(s) implementing tls. Best guess: change your code. Question for you: Who checks these certificates or signatures: only systems you run (a private PKI), or outside clients such as browsers or a public CA?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/crypto.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 286,
+                  "startColumn": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "40dcf5afb754af729a2c8099"
+          },
+          "properties": {
+            "algorithm": "ANY",
+            "operation": "load",
+            "severity": 6,
+            "detection_confidence": "high",
+            "classification_confidence": "low",
+            "library": "pyca/cryptography",
+            "function": "to_cryptography_key",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        },
+        {
+          "ruleId": "pqc/spec-conflict",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "ECDSA keygen via _lib.EC_KEY_new_by_curve_name(): needs review (protocol unclear). The code cites two protocol families with different answers (tls and ?). Review by hand which one this finding belongs to. Why unsure: path; names it; also ?. Best guess: upgrade a library. Question for you: This code cites both tls and ?. Which of the two does this call actually implement?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/OpenSSL/SSL.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1458,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcSentinelFinding/v1": "fa98b895a5718b7fe06a2cb6"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "operation": "keygen",
+            "severity": 5,
+            "detection_confidence": "medium",
+            "classification_confidence": "low",
+            "library": "OpenSSL (native)",
+            "function": "set_tmp_ecdh",
+            "migration_class": "needs_review",
+            "protocol": "tls",
+            "classified_by": "rules"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "properties": {
+        "rules_checked_on": "2026-12-07",
+        "files_scanned": 10
+      }
+    }
+  ]
+}

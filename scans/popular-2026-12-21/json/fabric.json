@@ -1,0 +1,204 @@
+{
+  "tool": {
+    "name": "pqc-sentinel",
+    "version": "0.1.4"
+  },
+  "rules_checked_on": "2026-12-07",
+  "root": "fabric",
+  "paths": [
+    "."
+  ],
+  "files_scanned": 24,
+  "summary": {
+    "findings": 4,
+    "files_with_findings": 2,
+    "by_class": {
+      "change_code": 0,
+      "upgrade_library": 4,
+      "blocked_protocol": 0,
+      "needs_review": 0,
+      "already_hybrid": 0
+    },
+    "by_algorithm": {
+      "ANY": 4
+    },
+    "new_vs_baseline": null,
+    "hidden_below_min_confidence": 0,
+    "min_confidence": "low",
+    "classifier": "rules",
+    "llm_fallbacks_to_rules": null
+  },
+  "findings": [
+    {
+      "fingerprint": "1b85912a658a39fc50b47e57",
+      "file": "fabric/connection.py",
+      "line": 672,
+      "end_line": 672,
+      "column": 17,
+      "algorithm": "ANY",
+      "operation": "key_exchange",
+      "category": "key_exchange",
+      "severity": 8,
+      "confidence": "high",
+      "evidence": [],
+      "library": "paramiko",
+      "qualified_call": "self.client.connect()",
+      "function": "open",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "on key from connection.py:464",
+      "in_baseline": false,
+      "migration_class": "upgrade_library",
+      "migration_rule": "ssh-kex-via-lib",
+      "remediation": "Upgrade to paramiko>=5.1.0 (or asyncssh>=2.24) with cryptography>=48; both negotiate mlkem768x25519-sha256 with OpenSSH >= 9.9 servers. Don't pin disabled_algorithms/kex lists that drop it.",
+      "remediation_ready": true,
+      "classification_confidence": "high",
+      "contexts": [
+        "ssh",
+        "spec:ssh"
+      ],
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc10042.html",
+        "https://www.openssh.org/pq.html",
+        "https://www.openssh.org/releasenotes.html",
+        "https://www.paramiko.org/changelog.html"
+      ],
+      "protocol": "ssh",
+      "protocol_evidence": [
+        "uses paramiko"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "affe3d787193519002d28e89",
+      "file": "fabric/auth.py",
+      "line": 101,
+      "end_line": 101,
+      "column": 22,
+      "algorithm": "ANY",
+      "operation": "load",
+      "category": "key_loading",
+      "severity": 6,
+      "confidence": "high",
+      "evidence": [],
+      "library": "paramiko",
+      "qualified_call": "paramiko.PKey.from_path",
+      "function": "get_pubkeys",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "",
+      "in_baseline": false,
+      "migration_class": "upgrade_library",
+      "migration_rule": "ssh-sig-via-lib",
+      "remediation": "Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6.",
+      "remediation_ready": false,
+      "classification_confidence": "medium",
+      "contexts": [
+        "ssh",
+        "spec:ssh"
+      ],
+      "sources": [
+        "https://www.openssh.org/releasenotes.html",
+        "https://www.helpnetsecurity.com/2026/10/07/openssh-10-6-released/"
+      ],
+      "protocol": "ssh",
+      "protocol_evidence": [
+        "uses paramiko"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "c757b90428cc70feca72c38e",
+      "file": "fabric/auth.py",
+      "line": 120,
+      "end_line": 120,
+      "column": 22,
+      "algorithm": "ANY",
+      "operation": "load",
+      "category": "key_loading",
+      "severity": 6,
+      "confidence": "high",
+      "evidence": [],
+      "library": "paramiko",
+      "qualified_call": "paramiko.PKey.from_path",
+      "function": "get_pubkeys",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "",
+      "in_baseline": false,
+      "migration_class": "upgrade_library",
+      "migration_rule": "ssh-sig-via-lib",
+      "remediation": "Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6.",
+      "remediation_ready": false,
+      "classification_confidence": "medium",
+      "contexts": [
+        "ssh",
+        "spec:ssh"
+      ],
+      "sources": [
+        "https://www.openssh.org/releasenotes.html",
+        "https://www.helpnetsecurity.com/2026/10/07/openssh-10-6-released/"
+      ],
+      "protocol": "ssh",
+      "protocol_evidence": [
+        "uses paramiko"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    },
+    {
+      "fingerprint": "721c7528ecb608e0a640c9db",
+      "file": "fabric/auth.py",
+      "line": 138,
+      "end_line": 138,
+      "column": 26,
+      "algorithm": "ANY",
+      "operation": "load",
+      "category": "key_loading",
+      "severity": 6,
+      "confidence": "high",
+      "evidence": [],
+      "library": "paramiko",
+      "qualified_call": "paramiko.PKey.from_path",
+      "function": "get_pubkeys",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "",
+      "in_baseline": false,
+      "migration_class": "upgrade_library",
+      "migration_rule": "ssh-sig-via-lib",
+      "remediation": "Needs paramiko/asyncssh to support ssh-mldsa44-ed25519 (OpenSSH 10.6 has it; neither Python library does yet). Then generate PQ user/host keys; servers must run OpenSSH >= 10.6.",
+      "remediation_ready": false,
+      "classification_confidence": "medium",
+      "contexts": [
+        "ssh",
+        "spec:ssh"
+      ],
+      "sources": [
+        "https://www.openssh.org/releasenotes.html",
+        "https://www.helpnetsecurity.com/2026/10/07/openssh-10-6-released/"
+      ],
+      "protocol": "ssh",
+      "protocol_evidence": [
+        "uses paramiko"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    }
+  ],
+  "errors": [],
+  "source": {
+    "repository": "https://github.com/fabric/fabric",
+    "commit": "ded51893f02c33d2bc7c157624c44a039a952037"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "tool": {
+    "name": "pqc-sentinel",
+    "version": "0.1.4"
+  },
+  "rules_checked_on": "2026-12-07",
+  "root": "scrapy",
+  "paths": [
+    "."
+  ],
+  "files_scanned": 218,
+  "summary": {
+    "findings": 1,
+    "files_with_findings": 1,
+    "by_class": {
+      "change_code": 0,
+      "upgrade_library": 1,
+      "blocked_protocol": 0,
+      "needs_review": 0,
+      "already_hybrid": 0
+    },
+    "by_algorithm": {
+      "ANY": 1
+    },
+    "new_vs_baseline": null,
+    "hidden_below_min_confidence": 0,
+    "min_confidence": "low",
+    "classifier": "rules",
+    "llm_fallbacks_to_rules": null
+  },
+  "findings": [
+    {
+      "fingerprint": "d7f409a3f229f36c40c5b478",
+      "file": "scrapy/core/downloader/tls.py",
+      "line": 162,
+      "end_line": 162,
+      "column": 16,
+      "algorithm": "ANY",
+      "operation": "verify",
+      "category": "verification",
+      "severity": 5,
+      "confidence": "low",
+      "evidence": [],
+      "library": "service_identity (unknown library, fallback)",
+      "qualified_call": "service_identity.hazmat.verify_service_identity",
+      "function": "verifyCallback",
+      "variable": "",
+      "status": "vulnerable",
+      "context_note": "fallback: operation named in a library the registry does not model",
+      "in_baseline": false,
+      "migration_class": "upgrade_library",
+      "migration_rule": "protocol-lib",
+      "remediation": "The algorithm is chosen inside this dependency. Check whether a release offers a PQ or hybrid option; if not, it is blocked on that project.",
+      "remediation_ready": false,
+      "classification_confidence": "low",
+      "contexts": [
+        "spec:tls"
+      ],
+      "sources": [],
+      "protocol": "tls",
+      "protocol_evidence": [
+        "path",
+        "names it"
+      ],
+      "best_guess": "",
+      "question": "",
+      "classified_by": "rules",
+      "fallback_reason": ""
+    }
+  ],
+  "errors": [],
+  "source": {
+    "repository": "https://github.com/scrapy/scrapy",
+    "commit": "d890731bd74d2da560df5d1e77e7004400fc1e82"
+  }
+}
